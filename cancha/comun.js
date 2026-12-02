@@ -1,4 +1,4 @@
-// Funciones compartidas – Cancha Grass EMICOH
+// Funciones compartidas - Cancha Grass EMICOH
 // La librería de Supabase se carga en el HTML con versión fija y huella de integridad (SRI).
 
 // Protección contra "clickjacking": la página no funciona dentro de marcos de otros sitios.
@@ -157,7 +157,7 @@ export function mejorarClaves(raiz = document) {
       inp.focus();
     };
     caja.appendChild(ojo);
-    const caps = document.createElement('div'); caps.className = 'caps oculto'; caps.textContent = '⚠️ Tienes activadas las MAYÚSCULAS';
+    const caps = document.createElement('div'); caps.className = 'caps oculto'; caps.textContent = 'Tienes activadas las MAYÚSCULAS';
     caja.after(caps);
     const revisarCaps = e => { if (e.getModifierState) caps.classList.toggle('oculto', !e.getModifierState('CapsLock')); };
     inp.addEventListener('keydown', revisarCaps); inp.addEventListener('keyup', revisarCaps);

@@ -17,13 +17,13 @@ async function cargarConfig() {
   cfg = data;
   $('#nombreCancha').textContent = cfg.nombre_cancha;
   $('#precios').innerHTML =
-    `<span>☀️ Día (${hh(cfg.hora_apertura)}–${hh(cfg.hora_inicio_noche)}): <b>${soles(cfg.precio_dia)}</b>/hora</span>` +
-    `<span>🌙 Noche (${hh(cfg.hora_inicio_noche)}–${hh(cfg.hora_cierre)}): <b>${soles(cfg.precio_noche)}</b>/hora</span>`;
+    `<span>Día (${hh(cfg.hora_apertura)}-${hh(cfg.hora_inicio_noche)}): <b>${soles(cfg.precio_dia)}</b>/hora</span>` +
+    `<span>Noche (${hh(cfg.hora_inicio_noche)}-${hh(cfg.hora_cierre)}): <b>${soles(cfg.precio_noche)}</b>/hora</span>`;
   $('#reglamento').textContent = cfg.reglamento || '';
   $('#contactoAdmin').textContent = cfg.whatsapp_admin ? 'Consultas: WhatsApp ' + cfg.whatsapp_admin : '';
   const av = $('#aviso');
   av.classList.add('oculto');
-  if (!cfg.abierto) { av.textContent = '⚠️ Las reservas en línea están cerradas por el momento.' + (cfg.aviso ? ' ' + cfg.aviso : ''); av.classList.remove('oculto'); }
+  if (!cfg.abierto) { av.textContent = 'Las reservas en línea están cerradas por el momento.' + (cfg.aviso ? ' ' + cfg.aviso : ''); av.classList.remove('oculto'); }
   else if (cfg.aviso) { av.textContent = cfg.aviso; av.classList.remove('oculto'); }
   $('[data-metodo=yape]').classList.toggle('oculto', !cfg.yape_numero);
   $('[data-metodo=plin]').classList.toggle('oculto', !cfg.plin_numero);
@@ -143,7 +143,7 @@ function pintarUsuario() {
   const z = $('#zonaUsuario');
   if (!user) { z.innerHTML = '<button class="btn chico" id="btnIngresar">Ingresar</button>'; $('#btnIngresar').onclick = () => abrirAuth(); return; }
   const nombre = perfil ? perfil.nombres.split(' ')[0] : 'Usuario';
-  z.innerHTML = `<button class="btn chico usuario-btn" id="btnCuenta" title="Mi cuenta">👤 ${esc(nombre)}</button>` +
+  z.innerHTML = `<button class="btn chico usuario-btn" id="btnCuenta" title="Mi cuenta">${esc(nombre)}</button>` +
     (perfil?.rol === 'admin' ? '<a class="btn chico azul" href="admin.html">Panel admin</a>' : '') +
     '<button class="btn chico sec" id="btnSalir">Salir</button>';
   $('#btnCuenta').onclick = abrirCuenta;
@@ -404,7 +404,7 @@ async function abrirPago(id) {
       <div class="pago-box"><div class="nota">Envía exactamente <b>${soles(r.monto)}</b> al número</div>
         <div class="num">${esc(num || 'Por configurar')}</div><div>${esc(tit || '')}</div>
         ${num ? `<button class="btn chico sec" id="btnCopiar" style="margin-top:8px">Copiar número</button>` : ''}</div>
-      <p class="nota">🔒 Paga solo a este número que ves en la página. Desconfía de números enviados por mensaje.</p>
+      <p class="nota">Paga solo a este número que ves en la página. Desconfía de números enviados por mensaje.</p>
       <p class="nota">Tiempo para pagar: <span class="cuenta" id="cuenta"></span></p>
       <form id="fPago">
         <label>Número de operación (aparece en tu ${esYape ? 'Yape' : 'Plin'})</label>

@@ -34,7 +34,7 @@ async function cargarPendientes() {
   if (error) return toast(msgError(error), 'error');
   $('#nPend').textContent = data.length ? `(${data.length})` : '';
   const c = $('#listaPend');
-  if (!data.length) { c.innerHTML = '<div class="vacio">No hay pagos pendientes de verificar. 👍</div>'; return; }
+  if (!data.length) { c.innerHTML = '<div class="vacio">No hay pagos pendientes de verificar. </div>'; return; }
   c.innerHTML = data.map(r => `
     <div class="item">
       <div class="top"><div><b>${esc(fechaLarga(r.fecha))} · ${hh(r.hora_inicio)} a ${hh(r.hora_inicio + r.horas)}</b><br>
@@ -90,7 +90,7 @@ async function cargarAgenda() {
   const c = $('#tablaAgenda');
   if (!data.length) { c.innerHTML = '<div class="vacio">Sin reservas en esas fechas.</div>'; return; }
   c.innerHTML = `<table><tr><th>Fecha</th><th>Hora</th><th>Quién</th><th>Pago</th><th>Estado</th><th></th></tr>` + data.map(r => `
-    <tr><td>${esc(fechaLarga(r.fecha))}</td><td>${hh(r.hora_inicio)}–${hh(r.hora_inicio + r.horas)}</td>
+    <tr><td>${esc(fechaLarga(r.fecha))}</td><td>${hh(r.hora_inicio)}-${hh(r.hora_inicio + r.horas)}</td>
     <td>${r.tipo === 'bloqueo' ? `<b>BLOQUEO</b>: ${esc(r.motivo)}` : `${esc(r.nombre)}<br><span class="nota">DNI ${esc(r.dni)} · ${esc(r.celular)}</span>`}</td>
     <td>${r.tipo === 'bloqueo' ? '' : `${soles(r.monto)} ${esc((r.metodo || '').toUpperCase())}${r.nro_operacion ? '<br><span class="nota">Op. ' + esc(r.nro_operacion) + '</span>' : ''}`}</td>
     <td>${chipEstado(r.estado)}${r.nota_admin ? `<br><span class="nota">${esc(r.nota_admin)}</span>` : ''}</td>
@@ -131,7 +131,7 @@ async function cargarUsuarios() {
     $('#codPara').innerHTML = `Para: <b>${esc(b.dataset.nombre)}</b> · Cel. ${esc(b.dataset.cel)}`;
     $('#codValor').textContent = data;
     $('#btnCopiarCod').onclick = () => { navigator.clipboard?.writeText(data); toast('Código copiado'); };
-    $('#btnWaCod').href = enlaceWhatsApp(b.dataset.cel, `Hola ${b.dataset.nombre.split(' ')[0]}, tu código de recuperación de la Cancha Grass EMICOH es: ${data}\nVence en 30 minutos y sirve una sola vez. Entra a https://emicoh.github.io/cancha/ → Ingresar → ¿Olvidaste tu contraseña? No compartas este código con nadie.`);
+    $('#btnWaCod').href = enlaceWhatsApp(b.dataset.cel, `Hola ${b.dataset.nombre.split(' ')[0]}, tu código de recuperación de la Cancha Grass EMICOH es: ${data}\nVence en 30 minutos y sirve una sola vez. Entra a https://emicoh.github.io/cancha/, toca Ingresar y luego ¿Olvidaste tu contraseña? No compartas este código con nadie.`);
     abrirModal('#mCodigo');
   });
   $$('[data-elim]', c).forEach(b => b.onclick = async () => {
@@ -177,17 +177,17 @@ $('#fConfig').onsubmit = async e => {
 
 // ---------- seguridad (bitácora) ----------
 const ACCIONES = {
-  'cuenta:registro': '🆕 Nueva cuenta', 'cuenta:eliminada': '🗑️ Cuenta eliminada', 'cuenta:suspendida': '⛔ Cuenta suspendida',
-  'cuenta:reactivada': '✅ Cuenta reactivada', 'cuenta:rol_admin': '⭐ Se dio rol de administrador', 'cuenta:rol_usuario': '↩️ Se quitó rol de administrador',
-  'recuperacion:codigo_emitido': '🔑 Código de recuperación emitido', 'recuperacion:clave_cambiada': '🔓 Cuenta recuperada con código',
-  'recuperacion:fallida': '⚠️ Intento de recuperación fallido', 'clave:cambiada': '🔐 Contraseña cambiada', 'clave:actual_incorrecta': '⚠️ Contraseña actual incorrecta al cambiarla',
-  'config:guardada': '⚙️ Configuración guardada',
+  'cuenta:registro': 'Nueva cuenta', 'cuenta:eliminada': 'Cuenta eliminada', 'cuenta:suspendida': 'Cuenta suspendida',
+  'cuenta:reactivada': 'Cuenta reactivada', 'cuenta:rol_admin': 'Se dio rol de administrador', 'cuenta:rol_usuario': 'Se quitó rol de administrador',
+  'recuperacion:codigo_emitido': 'Código de recuperación emitido', 'recuperacion:clave_cambiada': 'Cuenta recuperada con código',
+  'recuperacion:fallida': 'Intento de recuperación fallido', 'clave:cambiada': 'Contraseña cambiada', 'clave:actual_incorrecta': 'Contraseña actual incorrecta al cambiarla',
+  'config:guardada': 'Configuración guardada',
 };
 const ESTADOS_TXT = { pendiente_pago: 'separada (pendiente de pago)', por_verificar: 'pago enviado', confirmada: 'confirmada', rechazada: 'rechazada', cancelada: 'cancelada', expirada: 'vencida sin pago' };
 function textoAccion(a) {
   if (ACCIONES[a]) return ACCIONES[a];
   const [tipo, estado] = a.split(':');
-  return (tipo === 'bloqueo' ? '🚧 Bloqueo de horario: ' : '📅 Reserva: ') + (ESTADOS_TXT[estado] || estado);
+  return (tipo === 'bloqueo' ? 'Bloqueo de horario: ' : 'Reserva: ') + (ESTADOS_TXT[estado] || estado);
 }
 function detalleTexto(b) {
   const d = b.detalle || {};
