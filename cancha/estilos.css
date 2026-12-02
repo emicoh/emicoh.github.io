@@ -10,7 +10,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .brand img{height:44px}
 .brand small{display:block;font-weight:500;font-size:.72rem;color:var(--gris)}
 .usuario{display:flex;align-items:center;gap:8px;font-size:.9rem}
-.hero{background:linear-gradient(160deg,var(--verde2),var(--verde));color:#fff;padding:34px 0 46px}
+.hero{background:linear-gradient(90deg,rgba(15,81,41,.94),rgba(15,81,41,.7) 55%,rgba(15,81,41,.35)),url(../img/ilus/cancha-chico.webp) center 60%/cover no-repeat;color:#fff;padding:34px 0 46px}
+@media(min-width:800px){.hero{background-image:linear-gradient(90deg,rgba(15,81,41,.94),rgba(15,81,41,.7) 55%,rgba(15,81,41,.25)),url(../img/ilus/cancha-grande.webp);padding:56px 0 70px}}
 .hero h1{font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.2}
 .hero p{opacity:.92;margin-top:6px}
 .precios{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
