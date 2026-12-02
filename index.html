@@ -8,9 +8,22 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0f2a3d">
+<link rel="canonical" href="https://emicoh.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EMICOH S.A.">
+<meta property="og:locale" content="es_PE">
+<meta property="og:url" content="https://emicoh.github.io/">
 <meta property="og:title" content="EMICOH S.A. - Empresa Minera Corazón de Huayna">
 <meta property="og:description" content="Minería formal y responsable desde Phara, Sandia - Puno.">
-<meta property="og:image" content="https://emicoh.github.io/img/fotos/equipo-1-grande.webp">
+<meta property="og:image" content="https://emicoh.github.io/img/compartir.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Equipo de EMICOH S.A. con equipo de protección en Phara">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Empresa Minera Corazón de Huayna S.A.","alternateName":"EMICOH S.A.","url":"https://emicoh.github.io/","logo":"https://emicoh.github.io/img/logo.png","taxID":"20448523811","address":{"@type":"PostalAddress","addressLocality":"Phara","addressRegion":"Puno","addressCountry":"PE"}}
+</script>
 <link rel="icon" href="img/favicon.png?v=2">
 <link rel="preload" as="image" href="img/fotos/equipo-1-grande.webp" imagesrcset="img/fotos/equipo-1-chico.webp 800w, img/fotos/equipo-1-grande.webp 1280w" imagesizes="100vw">
 <style>
@@ -27,6 +40,17 @@ a{color:inherit}
 .wrap{max-width:1160px;margin:auto;padding:0 24px}
 .ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
+.noticias{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:36px}
+.noticia{background:#fff;border:1px solid var(--linea);border-left:4px solid var(--cielo);border-radius:var(--radio);padding:24px 26px}
+.noticia time{display:block;font-size:.82rem;font-weight:700;letter-spacing:.5px;color:var(--gris);text-transform:uppercase;margin-bottom:6px}
+.noticia h3{margin-bottom:6px}
+.noticia p{color:var(--gris);font-size:.95rem;margin-bottom:12px}
+.noticia a{font-weight:700;color:#0b6597;text-decoration:none}
+.noticia a:hover{text-decoration:underline}
+.llegar{display:inline-block;margin-top:6px;font-weight:700;color:#0b6597;text-decoration:none}
+.llegar:hover{text-decoration:underline}
+#comunicados{background:var(--fondo)}
+
 /* ---------- cabecera ---------- */
 header{position:fixed;inset:0 0 auto;z-index:50;transition:background .25s,box-shadow .25s}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
@@ -36,7 +60,7 @@ header.solido{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-sh
 .brand small{display:block;font-weight:500;font-size:.72rem;opacity:.85}
 header.solido .brand{color:var(--tinta)}header.solido .brand img{filter:none}
 nav{display:flex;align-items:center;gap:4px}
-nav a{text-decoration:none;padding:8px 11px;border-radius:10px;font-size:.92rem;font-weight:600;color:rgba(255,255,255,.9)}
+nav a{text-decoration:none;white-space:nowrap;padding:8px 10px;border-radius:10px;font-size:.92rem;font-weight:600;color:rgba(255,255,255,.9)}
 nav a:hover{background:rgba(255,255,255,.14)}
 header.solido nav a{color:var(--gris)}header.solido nav a:hover{background:var(--fondo);color:var(--tinta)}
 nav a.cta{background:var(--verde);color:#fff!important;margin-left:6px;padding:9px 16px}
@@ -159,10 +183,12 @@ footer{background:var(--noche);color:#b6c4d0;padding:56px 0 28px;font-size:.9rem
 .rev.ver{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none}html{scroll-behavior:auto}*{transition:none!important}}
 
-@media(max-width:980px){
+@media(max-width:1180px){
  nav{display:none;position:absolute;top:72px;left:12px;right:12px;background:#fff;padding:10px;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.18);flex-direction:column;align-items:stretch}
  nav.open{display:flex}nav a,header.solido nav a{color:var(--tinta);padding:12px 14px}nav a.cta{margin:6px 0 0;text-align:center}
  #menu{display:block}
+}
+@media(max-width:980px){
  .dos,.seg-top,.contact,.bandas{grid-template-columns:1fr;gap:36px}
  .c4{grid-template-columns:1fr 1fr}
  .datos-hero{grid-template-columns:1fr 1fr}
@@ -173,7 +199,7 @@ footer{background:var(--noche);color:#b6c4d0;padding:56px 0 28px;font-size:.9rem
 }
 @media(max-width:560px){
  section{padding:70px 0}
- .cards,.c4,.mv{grid-template-columns:1fr;gap:12px}
+ .cards,.c4,.mv,.noticias{grid-template-columns:1fr;gap:12px}
  .card{padding:18px 20px}
  .visor .ant,.visor .sig{top:auto;bottom:64px}
  .hero{min-height:auto;display:block;background:#0a1c2a}
@@ -204,6 +230,7 @@ footer{background:var(--noche);color:#b6c4d0;padding:56px 0 28px;font-size:.9rem
    <a href="#ambiente">Medio ambiente</a>
    <a href="#equipo">Nuestra gente</a>
    <a href="#ciberseguridad">Ciberseguridad</a>
+   <a href="#comunicados">Comunicados</a>
    <a href="#contacto">Contacto</a>
    <a href="cancha/" class="cta">Reservar cancha</a>
   </nav>
@@ -366,6 +393,30 @@ footer{background:var(--noche);color:#b6c4d0;padding:56px 0 28px;font-size:.9rem
  </div>
 </section>
 
+<section id="comunicados">
+ <div class="wrap">
+  <div class="rev">
+   <span class="tag">Comunicados</span>
+   <h2>Novedades de EMICOH S.A.</h2>
+   <p class="lead">Información oficial de la empresa para socios, trabajadores y la comunidad de Phara.</p>
+  </div>
+  <div class="noticias">
+   <article class="noticia rev">
+    <time datetime="2026-11-26">26 de noviembre de 2026</time>
+    <h3>Reserva de la cancha grass en línea</h3>
+    <p>Ya puedes separar tu turno en la cancha grass del sector Huayna desde el celular y pagar con Yape, Plin o en efectivo.</p>
+    <a href="cancha/">Reservar ahora</a>
+   </article>
+   <article class="noticia rev">
+    <time datetime="2026-11-26">26 de noviembre de 2026</time>
+    <h3>Estrenamos nuestra página web</h3>
+    <p>EMICOH S.A. cuenta con una página oficial donde puedes conocer a la empresa, nuestro trabajo en seguridad y medio ambiente, y a nuestra gente.</p>
+    <a href="#nosotros">Conócenos</a>
+   </article>
+  </div>
+ </div>
+</section>
+
 <section id="contacto">
  <div class="wrap contact">
   <div class="info rev">
@@ -373,7 +424,7 @@ footer{background:var(--noche);color:#b6c4d0;padding:56px 0 28px;font-size:.9rem
    <h2>Datos generales</h2>
    <div class="row"><div><b>Razón social</b>Empresa Minera Corazón de Huayna S.A.</div></div>
    <div class="row"><div><b>RUC</b>20448523811</div></div>
-   <div class="row"><div><b>Ubicación</b>Distrito de Phara, provincia de Sandia, Puno - Perú</div></div>
+   <div class="row"><div><b>Ubicación</b>Distrito de Phara, provincia de Sandia, Puno - Perú<a class="llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Phara%2C+Sandia%2C+Puno%2C+Per%C3%BA" target="_blank" rel="noopener noreferrer">Cómo llegar en Google Maps</a></div></div>
    <div class="row"><div><b>Teléfono / WhatsApp</b>Por confirmar</div></div>
    <div class="row"><div><b>Correo</b>Por confirmar</div></div>
   </div>
