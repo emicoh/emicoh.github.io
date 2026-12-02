@@ -4,216 +4,419 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EMICOH S.A. | Empresa Minera Corazón de Huayna</title>
-<meta name="description" content="Empresa Minera Corazón de Huayna S.A. (EMICOH S.A.) – Phara, Sandia, Puno.">
+<meta name="description" content="Empresa Minera Corazón de Huayna S.A. (EMICOH S.A.): minería formal y responsable en Phara, Sandia – Puno. Seguridad, medio ambiente y comunidad.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0f2a3d">
+<meta property="og:title" content="EMICOH S.A. – Empresa Minera Corazón de Huayna">
+<meta property="og:description" content="Minería formal y responsable desde Phara, Sandia – Puno.">
+<meta property="og:image" content="https://emicoh.github.io/img/fotos/equipo-1-grande.webp">
 <link rel="icon" href="img/favicon.png?v=2">
+<link rel="preload" as="image" href="img/fotos/equipo-1-grande.webp" imagesrcset="img/fotos/equipo-1-chico.webp 800w, img/fotos/equipo-1-grande.webp 1280w" imagesizes="100vw">
 <style>
-:root{--cielo:#2aa7e6;--cielo2:#bfe5f8;--naranja:#f39c12;--amarillo:#f7c51e;--verde:#1fa83a;--cafe:#7a4a1e;--tinta:#1c2733;--gris:#5b6672}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--tinta);background:#fff;line-height:1.7}
-a{color:inherit}
-.wrap{max-width:1080px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #e6eef3}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:var(--tinta)}
-.brand img{height:50px}
-.brand small{display:block;font-weight:500;font-size:.72rem;color:var(--gris)}
-nav a{text-decoration:none;margin-left:24px;font-size:.93rem;font-weight:500;color:var(--gris)}
-nav a:hover{color:var(--cielo)}
-#menu{display:none;background:none;border:0;font-size:1.7rem;cursor:pointer;color:var(--tinta)}
-.hero{background:linear-gradient(180deg,var(--cielo) 0%,var(--cielo2) 55%,#fff 100%);text-align:center;padding:60px 0 80px}
-.hero img{width:min(560px,90%);filter:drop-shadow(0 10px 22px rgba(0,0,0,.18))}
-.hero h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.2;margin-top:24px}
-.hero p{max-width:620px;margin:14px auto 28px;color:var(--gris);font-size:1.1rem}
-.btn{display:inline-block;padding:13px 28px;border-radius:40px;background:var(--verde);color:#fff;font-weight:700;text-decoration:none;margin:4px;border:0;cursor:pointer;font:inherit;font-weight:700}
-.btn.alt{background:#fff;color:var(--tinta);border:2px solid var(--tinta)}
-section{padding:80px 0}
-.tag{color:var(--naranja);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:.8rem}
-h2{font-size:clamp(1.6rem,3.2vw,2.3rem);margin:6px 0 16px;line-height:1.25}
-.lead{color:var(--gris);max-width:720px;font-size:1.05rem}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
-.card{background:#fff;border:1px solid #e6eef3;border-radius:16px;padding:28px;box-shadow:0 6px 20px rgba(28,39,51,.06)}
-.card .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:14px}
-.card h3{margin-bottom:6px}
-.card p{color:var(--gris);font-size:.95rem}
-.alt-bg{background:#f4f9fc}
-.c4{grid-template-columns:repeat(4,1fr)}
-.c4 .card{padding:22px}
-.c4 .card h3{font-size:1.05rem}
-.quote{margin:26px 0 0;padding:18px 24px;border-left:5px solid var(--naranja);background:#fff8ea;border-radius:10px;font-style:italic;font-size:1.1rem;max-width:760px}
-.sec-amb{background:linear-gradient(160deg,#16733a,#0f5129);color:#fff}
-.sec-amb h2{color:#fff}.sec-amb .lead{color:#d9f2e0}
-.sec-amb .card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);box-shadow:none}
-.sec-amb .card p{color:#d9f2e0}
-.sec-amb .card .ic{background:rgba(255,255,255,.12)}
-.mv{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
-.mv .card{border-left:5px solid var(--cielo)}
-.mv .card:last-child{border-left-color:var(--verde)}
-.band{background:linear-gradient(90deg,var(--naranja),var(--amarillo));text-align:center;padding:60px 0}
-.band h2{color:#2b1700}.band p{color:#4a2c00;margin-bottom:18px}
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.info .row{display:flex;gap:12px;margin-bottom:14px}
-.info .row b{display:block;font-size:.8rem;color:var(--gris);text-transform:uppercase;letter-spacing:1px}
-form{background:#fff;padding:28px;border-radius:16px;border:1px solid #e6eef3;box-shadow:0 6px 20px rgba(28,39,51,.06);display:grid;gap:12px}
-input,textarea{width:100%;padding:12px;border:1px solid #d7e1e8;border-radius:10px;font:inherit}
-footer{background:var(--tinta);color:#b9c3cc;padding:36px 0;font-size:.88rem;text-align:center}
-footer img{height:70px;margin-bottom:10px}
-@media(max-width:860px){
- nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;padding:6px 22px 18px;border-bottom:1px solid #e6eef3}
- nav.open{display:block}nav a{display:block;margin:12px 0}
- #menu{display:block}
- .cards,.mv,.contact{grid-template-columns:1fr}
- .c4{grid-template-columns:1fr 1fr}
+:root{
+ --cielo:#2aa7e6;--cielo-2:#e6f5fd;--naranja:#f39c12;--amarillo:#f7c51e;--verde:#1fa83a;--verde-osc:#0f5129;
+ --noche:#0f2a3d;--tinta:#17232f;--gris:#5a6673;--linea:#e4ebf1;--fondo:#f5f8fb;--radio:18px;
+ --sombra:0 1px 2px rgba(15,42,61,.06),0 10px 30px rgba(15,42,61,.08);
 }
-@media(max-width:520px){
- .c4{grid-template-columns:1fr}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--tinta);background:#fff;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1160px;margin:auto;padding:0 24px}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- cabecera ---------- */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .25s,box-shadow .25s}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+header.solido{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--linea)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:#fff;line-height:1.15;letter-spacing:.2px}
+.brand img{height:46px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.brand small{display:block;font-weight:500;font-size:.72rem;opacity:.85}
+header.solido .brand{color:var(--tinta)}header.solido .brand img{filter:none}
+nav{display:flex;align-items:center;gap:4px}
+nav a{text-decoration:none;padding:8px 11px;border-radius:10px;font-size:.92rem;font-weight:600;color:rgba(255,255,255,.9)}
+nav a:hover{background:rgba(255,255,255,.14)}
+header.solido nav a{color:var(--gris)}header.solido nav a:hover{background:var(--fondo);color:var(--tinta)}
+nav a.cta{background:var(--verde);color:#fff!important;margin-left:6px;padding:9px 16px}
+nav a.cta:hover{background:#178a2f}
+#menu{display:none;background:rgba(255,255,255,.15);border:0;border-radius:10px;width:44px;height:44px;cursor:pointer;color:#fff;place-items:center}
+header.solido #menu{background:var(--fondo);color:var(--tinta)}
+
+/* ---------- portada ---------- */
+.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--noche)}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right 55%}
+@media(min-width:981px){.hero picture img{left:auto;right:0;width:66%}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a1c2a 0%,#0a1c2a 34%,rgba(10,28,42,.55) 46%,rgba(10,28,42,0) 62%),linear-gradient(180deg,rgba(10,28,42,.5) 0%,transparent 22%,transparent 70%,rgba(10,28,42,.85) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-top:120px;padding-bottom:56px;width:100%}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);padding:6px 14px;border-radius:40px;font-size:.82rem;font-weight:600;letter-spacing:.4px}
+.hero h1{font-size:clamp(2.1rem,4.8vw,3.7rem);line-height:1.05;letter-spacing:-1.2px;font-weight:800;max-width:600px;margin:18px 0 16px}
+.hero p.sub,.hero .acciones{max-width:540px}
+.hero h1 em{font-style:normal;color:var(--amarillo)}
+.hero p.sub{font-size:clamp(1.02rem,1.6vw,1.2rem);max-width:600px;color:#e2ebf2}
+.acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:14px;background:var(--verde);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.claro{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.45);color:#fff;backdrop-filter:blur(6px)}
+.btn.oscuro{background:var(--noche)}
+.datos-hero{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:48px;background:rgba(255,255,255,.18);border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.18)}
+.datos-hero div{background:rgba(10,28,42,.55);backdrop-filter:blur(8px);padding:16px 18px}
+.datos-hero b{display:block;font-size:1rem}
+.datos-hero span{font-size:.8rem;color:#c9d6e0}
+
+/* ---------- secciones ---------- */
+section{padding:96px 0}
+.tag{display:inline-flex;align-items:center;gap:8px;color:var(--naranja);font-weight:800;text-transform:uppercase;letter-spacing:2.2px;font-size:.76rem}
+.tag::before{content:"";width:22px;height:3px;border-radius:3px;background:currentColor}
+h2{font-size:clamp(1.75rem,3.4vw,2.6rem);margin:10px 0 16px;line-height:1.15;letter-spacing:-.6px;font-weight:800}
+h3{font-size:1.08rem;line-height:1.3;letter-spacing:-.1px}
+.lead{color:var(--gris);max-width:700px;font-size:1.08rem}
+.fondo{background:var(--fondo)}
+.dos{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+
+/* nosotros */
+.foto{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--sombra);aspect-ratio:4/3;background:#dde6ee}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto figcaption{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(10,28,42,.72);backdrop-filter:blur(6px);color:#fff;font-size:.84rem;padding:9px 14px;border-radius:12px}
+.foto-marco{position:relative}
+.foto-marco::before{content:"";position:absolute;inset:-14px 26px 26px -14px;border-radius:28px;background:linear-gradient(135deg,var(--amarillo),var(--naranja));z-index:-1;opacity:.9}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.mv div{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:20px 22px;box-shadow:var(--sombra)}
+.mv h3{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.mv h3 .ico{color:var(--cielo)}.mv div:last-child h3 .ico{color:var(--verde)}
+.mv p{color:var(--gris);font-size:.95rem}
+
+/* tarjetas */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:24px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
+.card .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:14px;background:var(--cielo-2);color:#0b6597}
+.card h3{margin-bottom:6px}
+.card p{color:var(--gris);font-size:.93rem}
+.ic.n{background:#fff1d6;color:#a2600a}.ic.v{background:#e0f5e5;color:#13692f}.ic.r{background:#fde5e5;color:#a12727}
+.valores .card{border-top:4px solid var(--cielo)}
+.valores .card:nth-child(2){border-top-color:var(--naranja)}.valores .card:nth-child(3){border-top-color:var(--verde)}
+
+/* seguridad */
+.seg-top{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.quote{margin-top:24px;padding:20px 24px;border-left:5px solid var(--naranja);background:#fff8ea;border-radius:0 14px 14px 0;font-size:1.12rem;font-weight:600;color:#5a3a00}
+.norma{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:.85rem;font-weight:600;color:#0b6597;background:var(--cielo-2);padding:7px 14px;border-radius:30px}
+
+/* ambiente */
+.sec-amb{background:radial-gradient(1200px 500px at 10% 0%,#1d8a45 0%,transparent 60%),linear-gradient(160deg,#16733a,#0b3f20);color:#fff}
+.sec-amb .tag{color:#a7ecb8}.sec-amb .lead{color:#d4f0dc}
+.sec-amb .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.sec-amb .card:hover{box-shadow:none;background:rgba(255,255,255,.11)}
+.sec-amb .card p{color:#cfe9d6}
+.sec-amb .card .ic{background:rgba(255,255,255,.12);color:#c8f5d3}
+
+/* galería */
+.galeria{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:14px;margin-top:40px}
+.galeria button{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:#dde6ee}
+.galeria button:first-child{grid-row:span 2}
+.galeria button:nth-child(4){grid-column:span 2}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.galeria button:hover img{transform:scale(1.04)}
+.galeria span{position:absolute;left:12px;bottom:12px;background:rgba(10,28,42,.7);color:#fff;font-size:.8rem;padding:6px 12px;border-radius:10px;backdrop-filter:blur(4px)}
+.visor{position:fixed;inset:0;z-index:100;background:rgba(5,14,22,.92);display:none;align-items:center;justify-content:center;padding:20px}
+.visor.abierto{display:flex}
+.visor img{max-height:84vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.visor p{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#dfe8ef;font-size:.95rem}
+.visor button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.visor .x{top:18px;right:18px}.visor .ant{left:18px;top:50%}.visor .sig{right:18px;top:50%}
+
+/* bandas */
+.bandas{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.banda{border-radius:24px;padding:40px;position:relative;overflow:hidden}
+.banda h2{font-size:clamp(1.5rem,2.6vw,2rem)}
+.banda p{margin-bottom:22px}
+.banda.cancha{background:linear-gradient(135deg,#16733a,#22b345);color:#fff}
+.banda.cancha p{color:#e2f7e7}
+.banda.cancha::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border:3px solid rgba(255,255,255,.18);border-radius:50%}
+.banda.cancha .btn{background:#fff;color:#16733a}
+.banda.trabajo{background:linear-gradient(135deg,var(--amarillo),var(--naranja));color:#2b1700}
+.banda.trabajo p{color:#4a2c00}
+
+/* contacto */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.info .row{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--linea)}
+.info .row .ico{color:var(--cielo);margin-top:3px}
+.info .row b{display:block;font-size:.74rem;color:var(--gris);text-transform:uppercase;letter-spacing:1.2px}
+form{background:#fff;padding:30px;border-radius:22px;border:1px solid var(--linea);box-shadow:var(--sombra);display:grid;gap:12px}
+form h3{font-size:1.25rem}
+input,textarea{width:100%;padding:13px 14px;border:1px solid #d3dee7;border-radius:12px;font:inherit;background:#fbfdfe}
+input:focus,textarea:focus{outline:3px solid var(--cielo-2);border-color:var(--cielo)}
+
+footer{background:var(--noche);color:#b6c4d0;padding:56px 0 28px;font-size:.9rem}
+.pie{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.pie img{height:64px;margin-bottom:12px}
+.pie h4{color:#fff;font-size:.8rem;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.pie a{display:block;text-decoration:none;padding:3px 0}.pie a:hover{color:#fff}
+.legal{border-top:1px solid rgba(255,255,255,.1);margin-top:36px;padding-top:20px;font-size:.82rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* aparición suave */
+.rev{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.rev.ver{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none}html{scroll-behavior:auto}*{transition:none!important}}
+
+@media(max-width:980px){
+ nav{display:none;position:absolute;top:72px;left:12px;right:12px;background:#fff;padding:10px;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.18);flex-direction:column;align-items:stretch}
+ nav.open{display:flex}nav a,header.solido nav a{color:var(--tinta);padding:12px 14px}nav a.cta{margin:6px 0 0;text-align:center}
+ #menu{display:grid}
+ .dos,.seg-top,.contact,.bandas{grid-template-columns:1fr;gap:36px}
+ .c4{grid-template-columns:1fr 1fr}
+ .datos-hero{grid-template-columns:1fr 1fr}
+ .pie{grid-template-columns:1fr 1fr}.pie>div:first-child{grid-column:span 2}
+ .galeria{grid-template-columns:1fr 1fr;grid-template-rows:260px 170px 170px}
+ .galeria button:first-child{grid-column:span 2;grid-row:auto}
+ .galeria button:nth-child(4){grid-column:span 2}
+}
+@media(max-width:560px){
+ section{padding:70px 0}
+ .cards,.c4,.mv{grid-template-columns:1fr;gap:12px}
+ .card{display:grid;grid-template-columns:auto 1fr;column-gap:14px;padding:16px 18px;align-items:start}
+ .card .ic{grid-row:span 2;margin:0;width:42px;height:42px}
+ .card h3{margin:0 0 2px}
+ .hero{min-height:auto;display:block;background:#0a1c2a}
+ .hero picture,.hero picture img{height:58vh;bottom:auto}
+ .hero picture img{object-position:62% 85%}
+ .hero::after{background:linear-gradient(180deg,rgba(10,28,42,.6) 0,rgba(10,28,42,0) 90px,rgba(10,28,42,0) 34vh,#0a1c2a 58vh)}
+ .hero .wrap{padding-top:calc(58vh - 120px);padding-bottom:36px}
+ .hero h1{margin-top:14px}
+ .datos-hero{margin-top:28px}.datos-hero div{padding:11px 13px}
+ .datos-hero b{font-size:.9rem}.datos-hero span{font-size:.74rem;line-height:1.4;display:block}
+ .banda{padding:30px 24px}
+ .galeria{grid-template-rows:220px 150px 150px;gap:10px}
+ .galeria span{font-size:.7rem;padding:3px 8px;left:8px;bottom:8px;right:8px;text-align:center}
+ .foto-marco::before{inset:-10px 16px 16px -10px}
+ .brand small{display:none}
 }
 </style>
 </head>
 <body>
 
-<header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+ <symbol id="i-gente" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.5c2.6 0 4.5 1.8 4.5 4.5"/></symbol>
+ <symbol id="i-birrete" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v5"/></symbol>
+ <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+ <symbol id="i-casco" viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M5 18v-3a7 7 0 0 1 14 0v3"/><path d="M10 8.5V6h4v2.5"/></symbol>
+ <symbol id="i-pulso" viewBox="0 0 24 24"><path d="M3 12h4l2-4 3 8 2-4h7"/></symbol>
+ <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+ <symbol id="i-campana" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/></symbol>
+ <symbol id="i-megafono" viewBox="0 0 24 24"><path d="M3 10v4h4l8 5V5l-8 5z"/><path d="M19 9a4 4 0 0 1 0 6"/></symbol>
+ <symbol id="i-mano" viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 10V4.5a1.5 1.5 0 0 1 3 0V10M14 10V5.5a1.5 1.5 0 0 1 3 0V12M17 11a1.5 1.5 0 0 1 3 0v3a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7l-2.6-4a1.5 1.5 0 0 1 2.5-1.6L8 13"/></symbol>
+ <symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></symbol>
+ <symbol id="i-bidon" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h12M8 8h4M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/></symbol>
+ <symbol id="i-reciclar" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+ <symbol id="i-montana" viewBox="0 0 24 24"><path d="M2 20l7-12 4 6 3-4 6 10z"/></symbol>
+ <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-5h4v5"/></symbol>
+ <symbol id="i-brote" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3 2-5 6-5 0 3-2 5-6 5z"/></symbol>
+ <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+ <symbol id="i-llave" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></symbol>
+ <symbol id="i-ubicacion" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+ <symbol id="i-edificio" viewBox="0 0 24 24"><path d="M4 21V5l8-2v18M12 8l8 2v11M3 21h18M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></symbol>
+ <symbol id="i-telefono" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+ <symbol id="i-correo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+ <symbol id="i-objetivo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></symbol>
+ <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-balon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10zM12 3v4M16 10l4.5-1.5M14.5 14.5l2.5 4M9.5 14.5l-2.5 4M8 10L3.5 8.5"/></symbol>
+ <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-izq" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+ <symbol id="i-der" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<header id="cabecera">
  <div class="wrap">
-  <a href="#inicio" class="brand"><img src="img/favicon.png?v=2" alt="Logo EMICOH S.A."><span>EMICOH S.A.<small>Empresa Minera Corazón de Huayna</small></span></a>
-  <button id="menu" aria-label="Menú">☰</button>
+  <a href="#inicio" class="brand"><img src="img/favicon.png?v=2" alt="Logo EMICOH S.A." width="46" height="46"><span>EMICOH S.A.<small>Empresa Minera Corazón de Huayna</small></span></a>
+  <button id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg class="ico"><use href="#i-menu"/></svg></button>
   <nav id="nav">
    <a href="#nosotros">Nosotros</a>
-   <a href="#valores">Valores</a>
    <a href="#seguridad">Seguridad</a>
    <a href="#ambiente">Medio ambiente</a>
+   <a href="#equipo">Nuestra gente</a>
    <a href="#ciberseguridad">Ciberseguridad</a>
-   <a href="cancha/" style="color:var(--verde);font-weight:700">⚽ Reservar cancha</a>
    <a href="#contacto">Contacto</a>
+   <a href="cancha/" class="cta">⚽ Reservar cancha</a>
   </nav>
  </div>
 </header>
 
 <section class="hero" id="inicio">
+ <picture>
+  <source type="image/webp" srcset="img/fotos/equipo-1-chico.webp 800w, img/fotos/equipo-1-grande.webp 1280w" sizes="100vw">
+  <img src="img/fotos/equipo-1-grande.webp" alt="Equipo de EMICOH S.A. con cascos y chalecos de seguridad en Phara, entre montañas" fetchpriority="high">
+ </picture>
  <div class="wrap">
-  <img src="img/logo.png?v=2" alt="EMICOH S.A. – Phara">
-  <h1>Empresa Minera Corazón de Huayna S.A.</h1>
-  <p>Minería formal y responsable desde Phara, Sandia – Puno.</p>
-  <a href="#nosotros" class="btn">Conócenos</a>
-  <a href="#contacto" class="btn alt">Contáctanos</a>
+  <span class="eyebrow"><svg class="ico" style="width:16px;height:16px"><use href="#i-ubicacion"/></svg>Phara · Sandia · Puno – Perú</span>
+  <h1>Minería formal y responsable desde el <em>corazón de Huayna</em></h1>
+  <p class="sub">Somos la Empresa Minera Corazón de Huayna S.A.: socios mineros de Phara que trabajamos unidos, con seguridad, cuidado del ambiente y compromiso con nuestra comunidad.</p>
+  <div class="acciones">
+   <a href="#nosotros" class="btn">Conócenos <svg class="ico" style="width:18px;height:18px"><use href="#i-flecha"/></svg></a>
+   <a href="#contacto" class="btn claro">Contáctanos</a>
+  </div>
+  <div class="datos-hero">
+   <div><b>Empresa formal</b><span>RUC 20448523811</span></div>
+   <div><b>Seguridad primero</b><span>Sistema SSOMA · D.S. N.° 024-2016-EM</span></div>
+   <div><b>Gestión ambiental</b><span>Instrumentos ante la DREM Puno</span></div>
+   <div><b>Con la comunidad</b><span>Distrito de Phara, Sandia</span></div>
+  </div>
  </div>
 </section>
 
 <section id="nosotros">
- <div class="wrap">
-  <span class="tag">Quiénes somos</span>
-  <h2>Una empresa de mineros de Phara</h2>
-  <p class="lead">EMICOH S.A. reúne a socios mineros del distrito de Phara, provincia de Sandia, región Puno, que trabajan unidos bajo una organización formal, comprometida con la seguridad, el ambiente y el desarrollo de su comunidad.</p>
-  <div class="mv">
-   <div class="card"><h3>Misión</h3><p>Desarrollar una actividad minera segura, formal y responsable, que genere bienestar para nuestros socios, trabajadores y comunidad.</p></div>
-   <div class="card"><h3>Visión</h3><p>Ser una empresa minera referente en la región Puno por su formalidad, su seguridad y su aporte al desarrollo local.</p></div>
+ <div class="wrap dos">
+  <div class="rev">
+   <span class="tag">Quiénes somos</span>
+   <h2>Una empresa de mineros de Phara</h2>
+   <p class="lead">EMICOH S.A. reúne a socios mineros del distrito de Phara, provincia de Sandia, región Puno, que trabajan unidos bajo una organización formal, comprometida con la seguridad, el ambiente y el desarrollo de su comunidad.</p>
+   <div class="mv">
+    <div><h3><svg class="ico"><use href="#i-objetivo"/></svg>Misión</h3><p>Desarrollar una actividad minera segura, formal y responsable, que genere bienestar para nuestros socios, trabajadores y comunidad.</p></div>
+    <div><h3><svg class="ico"><use href="#i-ojo"/></svg>Visión</h3><p>Ser una empresa minera referente en la región Puno por su formalidad, su seguridad y su aporte al desarrollo local.</p></div>
+   </div>
+  </div>
+  <div class="foto-marco rev">
+   <figure class="foto">
+    <picture><source type="image/webp" srcset="img/fotos/inspeccion-1-chico.webp 800w, img/fotos/inspeccion-1-grande.webp 1280w" sizes="(max-width:980px) 100vw, 560px">
+    <img src="img/fotos/inspeccion-1-grande.webp" alt="Supervisores de EMICOH S.A. con casco y chaleco durante una visita en campo" loading="lazy" width="1280" height="960"></picture>
+    <figcaption>Supervisión en campo, siempre con equipo de protección.</figcaption>
+   </figure>
   </div>
  </div>
 </section>
 
-<section class="alt-bg" id="valores">
+<section class="fondo valores" id="valores">
  <div class="wrap">
-  <span class="tag">Nuestros valores</span>
-  <h2>Lo que nos guía</h2>
+  <div class="rev">
+   <span class="tag">Nuestros valores</span>
+   <h2>Lo que nos guía</h2>
+  </div>
   <div class="cards">
-   <div class="card"><div class="ic" style="background:#e3f4fc">🦺</div><h3>Seguridad</h3><p>La vida y la salud de nuestros trabajadores están primero.</p></div>
-   <div class="card"><div class="ic" style="background:#fff3dc">📋</div><h3>Formalidad</h3><p>Trabajamos cumpliendo la normativa vigente.</p></div>
-   <div class="card"><div class="ic" style="background:#e3f6e7">🤝</div><h3>Unión</h3><p>Socios y trabajadores avanzamos juntos, con transparencia.</p></div>
+   <div class="card rev"><div class="ic"><svg class="ico"><use href="#i-casco"/></svg></div><h3>Seguridad</h3><p>La vida y la salud de nuestros trabajadores están primero.</p></div>
+   <div class="card rev"><div class="ic n"><svg class="ico"><use href="#i-doc"/></svg></div><h3>Formalidad</h3><p>Trabajamos cumpliendo la normativa vigente.</p></div>
+   <div class="card rev"><div class="ic v"><svg class="ico"><use href="#i-gente"/></svg></div><h3>Unión</h3><p>Socios y trabajadores avanzamos juntos, con transparencia.</p></div>
   </div>
  </div>
 </section>
 
-<section id="seguridad" class="sec-seg">
+<section id="seguridad">
  <div class="wrap">
-  <span class="tag">Seguridad y salud en el trabajo</span>
-  <h2>La seguridad es nuestra primera responsabilidad</h2>
-  <p class="lead">Contamos con un sistema de Seguridad, Salud Ocupacional y Medio Ambiente (SSOMA) que acompaña cada actividad, de acuerdo con el Reglamento de Seguridad y Salud Ocupacional en Minería (D.S. N.° 024-2016-EM y sus modificatorias).</p>
-  <div class="quote">“Ningún trabajo es tan importante ni tan urgente que no pueda hacerse de forma segura.”</div>
+  <div class="seg-top">
+   <div class="rev">
+    <span class="tag">Seguridad y salud en el trabajo</span>
+    <h2>La seguridad es nuestra primera responsabilidad</h2>
+    <p class="lead">Contamos con un sistema de Seguridad, Salud Ocupacional y Medio Ambiente (SSOMA) que acompaña cada actividad, de acuerdo con el Reglamento de Seguridad y Salud Ocupacional en Minería.</p>
+    <span class="norma"><svg class="ico" style="width:18px;height:18px"><use href="#i-escudo"/></svg>D.S. N.° 024-2016-EM y sus modificatorias</span>
+    <div class="quote">“Ningún trabajo es tan importante ni tan urgente que no pueda hacerse de forma segura.”</div>
+   </div>
+   <figure class="foto rev">
+    <picture><source type="image/webp" srcset="img/fotos/inspeccion-2-chico.webp 800w, img/fotos/inspeccion-2-grande.webp 1280w" sizes="(max-width:980px) 100vw, 560px">
+    <img src="img/fotos/inspeccion-2-grande.webp" alt="Personal de EMICOH S.A. con casco, chaleco reflectivo y botas de seguridad" loading="lazy" width="1280" height="960"></picture>
+    <figcaption>Casco, chaleco y botas: el equipo de protección va siempre puesto.</figcaption>
+   </figure>
+  </div>
   <div class="cards c4">
-   <div class="card"><div class="ic" style="background:#e3f4fc">🎓</div><h3>Inducción y capacitación</h3><p>Todo trabajador y visitante recibe inducción antes de ingresar. Además, damos capacitaciones periódicas en temas de seguridad.</p></div>
-   <div class="card"><div class="ic" style="background:#fff3dc">⚠️</div><h3>IPERC</h3><p>Identificamos peligros, evaluamos riesgos y aplicamos controles antes de iniciar cada tarea.</p></div>
-   <div class="card"><div class="ic" style="background:#e3f6e7">🦺</div><h3>Equipos de protección</h3><p>Entregamos y controlamos el uso del EPP adecuado para cada actividad.</p></div>
-   <div class="card"><div class="ic" style="background:#fde8e8">🩺</div><h3>Salud ocupacional</h3><p>Realizamos exámenes médicos ocupacionales para cuidar la salud de nuestro personal.</p></div>
-   <div class="card"><div class="ic" style="background:#e3f4fc">🔍</div><h3>Inspecciones</h3><p>Hacemos inspecciones SSOMA periódicas, con seguimiento de cada observación hasta corregirla.</p></div>
-   <div class="card"><div class="ic" style="background:#fff3dc">🚨</div><h3>Preparación ante emergencias</h3><p>Estamos organizados para responder con rapidez ante cualquier emergencia.</p></div>
-   <div class="card"><div class="ic" style="background:#e3f6e7">📢</div><h3>Comunicación</h3><p>Damos charlas, comunicados y reuniones para mantener informados a socios y trabajadores.</p></div>
-   <div class="card"><div class="ic" style="background:#fde8e8">✋</div><h3>Derecho a decir “no”</h3><p>Todo trabajador puede detener una tarea si considera que no es segura.</p></div>
+   <div class="card rev"><div class="ic"><svg class="ico"><use href="#i-birrete"/></svg></div><h3>Inducción y capacitación</h3><p>Todo trabajador y visitante recibe inducción antes de ingresar. Además, damos capacitaciones periódicas en temas de seguridad.</p></div>
+   <div class="card rev"><div class="ic n"><svg class="ico"><use href="#i-alerta"/></svg></div><h3>IPERC</h3><p>Identificamos peligros, evaluamos riesgos y aplicamos controles antes de iniciar cada tarea.</p></div>
+   <div class="card rev"><div class="ic v"><svg class="ico"><use href="#i-casco"/></svg></div><h3>Equipos de protección</h3><p>Entregamos y controlamos el uso del EPP adecuado para cada actividad.</p></div>
+   <div class="card rev"><div class="ic r"><svg class="ico"><use href="#i-pulso"/></svg></div><h3>Salud ocupacional</h3><p>Realizamos exámenes médicos ocupacionales para cuidar la salud de nuestro personal.</p></div>
+   <div class="card rev"><div class="ic"><svg class="ico"><use href="#i-lupa"/></svg></div><h3>Inspecciones</h3><p>Hacemos inspecciones SSOMA periódicas, con seguimiento de cada observación hasta corregirla.</p></div>
+   <div class="card rev"><div class="ic n"><svg class="ico"><use href="#i-campana"/></svg></div><h3>Preparación ante emergencias</h3><p>Estamos organizados para responder con rapidez ante cualquier emergencia.</p></div>
+   <div class="card rev"><div class="ic v"><svg class="ico"><use href="#i-megafono"/></svg></div><h3>Comunicación</h3><p>Damos charlas, comunicados y reuniones para mantener informados a socios y trabajadores.</p></div>
+   <div class="card rev"><div class="ic r"><svg class="ico"><use href="#i-mano"/></svg></div><h3>Derecho a decir “no”</h3><p>Todo trabajador puede detener una tarea si considera que no es segura.</p></div>
   </div>
  </div>
 </section>
 
 <section id="ambiente" class="sec-amb">
  <div class="wrap">
-  <span class="tag" style="color:#bff0c9">Medio ambiente</span>
-  <h2>Cuidamos la tierra que nos da trabajo</h2>
-  <p class="lead">Trabajamos dentro del proceso de formalización minera, con instrumentos de gestión ambiental presentados ante la autoridad regional (DREM Puno). Así nuestra actividad respeta el entorno de Phara.</p>
+  <div class="rev">
+   <span class="tag">Medio ambiente</span>
+   <h2>Cuidamos la tierra que nos da trabajo</h2>
+   <p class="lead">Trabajamos dentro del proceso de formalización minera, con instrumentos de gestión ambiental presentados ante la autoridad regional (DREM Puno). Así nuestra actividad respeta el entorno de Phara.</p>
+  </div>
   <div class="cards c4">
-   <div class="card"><div class="ic">📑</div><h3>Gestión ambiental</h3><p>Contamos con instrumentos de gestión ambiental (IGAC / IGAFOM) y los mantenemos actualizados según la normativa.</p></div>
-   <div class="card"><div class="ic">💧</div><h3>Cuidado del agua</h3><p>Protegemos los cursos de agua y evitamos que reciban residuos de la actividad.</p></div>
-   <div class="card"><div class="ic">🛢️</div><h3>Hidrocarburos</h3><p>Almacenamos los combustibles de forma segura y tenemos kits antiderrame para responder a tiempo.</p></div>
-   <div class="card"><div class="ic">♻️</div><h3>Residuos sólidos</h3><p>Separamos y gestionamos los residuos, y mantenemos limpias las áreas de trabajo.</p></div>
-   <div class="card"><div class="ic">⛰️</div><h3>Manejo responsable</h3><p>Controlamos los materiales de la actividad minera para reducir el impacto en el suelo.</p></div>
-   <div class="card"><div class="ic">🚻</div><h3>Saneamiento</h3><p>Damos servicios higiénicos adecuados para el personal, cuidando la salud y el entorno.</p></div>
-   <div class="card"><div class="ic">🌱</div><h3>Cierre progresivo</h3><p>Planificamos la recuperación de las áreas intervenidas, como pide la normativa.</p></div>
-   <div class="card"><div class="ic">🤝</div><h3>Con la comunidad</h3><p>Coordinamos con las autoridades y la población de Phara sobre los temas ambientales.</p></div>
+   <div class="card rev"><div class="ic"><svg class="ico"><use href="#i-doc"/></svg></div><h3>Gestión ambiental</h3><p>Contamos con instrumentos de gestión ambiental (IGAC / IGAFOM) y los mantenemos actualizados según la normativa.</p></div>
+   <div class="card rev"><div class="ic"><svg class="ico"><use href="#i-gota"/></svg></div><h3>Cuidado del agua</h3><p>Protegemos los cursos de agua y evitamos que reciban residuos de la actividad.</p></div>
+   <div class="card rev"><div class="ic"><svg class="ico"><use href="#i-bidon"/></svg></div><h3>Hidrocarburos</h3><p>Almacenamos los combustibles de forma segura y tenemos kits antiderrame para responder a tiempo.</p></div>
+   <div class="card rev"><div class="ic"><svg class="ico"><use href="#i-reciclar"/></svg></div><h3>Residuos sólidos</h3><p>Separamos y gestionamos los residuos, y mantenemos limpias las áreas de trabajo.</p></div>
+   <div class="card rev"><div class="ic"><svg class="ico"><use href="#i-montana"/></svg></div><h3>Manejo responsable</h3><p>Controlamos los materiales de la actividad minera para reducir el impacto en el suelo.</p></div>
+   <div class="card rev"><div class="ic"><svg class="ico"><use href="#i-casa"/></svg></div><h3>Saneamiento</h3><p>Damos servicios higiénicos adecuados para el personal, cuidando la salud y el entorno.</p></div>
+   <div class="card rev"><div class="ic"><svg class="ico"><use href="#i-brote"/></svg></div><h3>Cierre progresivo</h3><p>Planificamos la recuperación de las áreas intervenidas, como pide la normativa.</p></div>
+   <div class="card rev"><div class="ic"><svg class="ico"><use href="#i-gente"/></svg></div><h3>Con la comunidad</h3><p>Coordinamos con las autoridades y la población de Phara sobre los temas ambientales.</p></div>
   </div>
  </div>
 </section>
 
-<section id="comunidad">
+<section id="equipo">
  <div class="wrap">
-  <span class="tag">Comunidad</span>
-  <h2>Crecemos junto a Phara</h2>
-  <p class="lead">Participamos en la vida de nuestro distrito: sus celebraciones, el deporte y el desarrollo local.</p>
- </div>
-</section>
-
-<section class="alt-bg" id="ciberseguridad">
- <div class="wrap">
-  <span class="tag">Ciberseguridad</span>
-  <h2>Protegemos tu información y te ayudamos a evitar fraudes</h2>
-  <p class="lead">Así cuidamos nuestros servicios en línea y la información de las personas que se relacionan con nosotros, de acuerdo con la Ley N.° 29733 de Protección de Datos Personales.</p>
-  <div class="cards c4">
-   <div class="card"><div class="ic" style="background:#e3f4fc">🔒</div><h3>Sitio seguro</h3><p>Nuestra web funciona solo con conexión cifrada (HTTPS) y con protecciones contra ataques web. Nuestra única dirección oficial es <b>emicoh.github.io</b>.</p></div>
-   <div class="card"><div class="ic" style="background:#fff3dc">🎣</div><h3>Cuidado con el fraude</h3><p>EMICOH S.A. <b>no cobra</b> por ofertas de trabajo, entrevistas ni exámenes. Desconfía de mensajes que pidan dinero o datos a nombre de la empresa.</p></div>
-   <div class="card"><div class="ic" style="background:#e3f6e7">🔑</div><h3>Nunca pedimos contraseñas</h3><p>Nadie de la empresa te pedirá tus contraseñas, códigos de verificación ni datos de tu banco, Yape o Plin.</p></div>
-   <div class="card"><div class="ic" style="background:#fde8e8">🛡️</div><h3>Datos personales</h3><p>Usamos tus datos solo para el fin con el que nos los diste, con acceso restringido, y no los vendemos ni los compartimos con terceros.</p></div>
+  <div class="rev">
+   <span class="tag">Nuestra gente</span>
+   <h2>Crecemos junto a Phara</h2>
+   <p class="lead">Detrás de EMICOH S.A. hay socios, trabajadores y familias del distrito. Participamos en la vida de nuestra comunidad: sus celebraciones, el deporte y el desarrollo local.</p>
   </div>
-  <p class="lead" style="margin-top:22px;font-size:1rem">¿Recibiste un mensaje sospechoso a nombre de EMICOH S.A.? No respondas, no pages y avísanos por nuestros canales de contacto.</p>
+  <div class="galeria rev" id="galeria">
+   <button data-grande="img/fotos/equipo-1-grande.webp" data-texto="Nuestro equipo en Phara"><img src="img/fotos/equipo-1-chico.webp" alt="Foto grupal del equipo de EMICOH S.A. con cascos celestes y blancos, con montañas de fondo" loading="lazy" style="object-position:55% 80%"><span>Nuestro equipo en Phara</span></button>
+   <button data-grande="img/fotos/inspeccion-1-grande.webp" data-texto="Supervisión en campo"><img src="img/fotos/inspeccion-1-chico.webp" alt="Supervisores con casco y chaleco en una vía de acceso" loading="lazy"><span>Supervisión en campo</span></button>
+   <button data-grande="img/fotos/inspeccion-2-grande.webp" data-texto="Seguridad en cada visita"><img src="img/fotos/inspeccion-2-chico.webp" alt="Personal con equipo de protección personal completo" loading="lazy"><span>Seguridad en cada visita</span></button>
+   <button data-grande="img/fotos/equipo-2-grande.webp" data-texto="Socios y trabajadores, unidos"><img src="img/fotos/equipo-2-chico.webp" alt="Socios y trabajadores de EMICOH S.A. reunidos frente a una casa de piedra" loading="lazy" style="object-position:center 68%"><span>Socios y trabajadores, unidos</span></button>
+  </div>
  </div>
 </section>
 
-<section class="band" style="background:linear-gradient(90deg,#16733a,#1fa83a)">
+<section class="fondo" id="ciberseguridad">
  <div class="wrap">
-  <h2 style="color:#fff">⚽ Cancha Grass – Sector Huayna</h2>
-  <p style="color:#e6f7ea">Separa tu turno en línea y paga con Yape, Plin o efectivo.</p>
-  <a href="cancha/" class="btn" style="background:#fff;color:#16733a">Reservar ahora</a>
+  <div class="rev">
+   <span class="tag">Ciberseguridad</span>
+   <h2>Protegemos tu información y te ayudamos a evitar fraudes</h2>
+   <p class="lead">Así cuidamos nuestros servicios en línea y la información de las personas que se relacionan con nosotros, de acuerdo con la Ley N.° 29733 de Protección de Datos Personales.</p>
+  </div>
+  <div class="cards c4">
+   <div class="card rev"><div class="ic"><svg class="ico"><use href="#i-candado"/></svg></div><h3>Sitio seguro</h3><p>Nuestra web funciona solo con conexión cifrada (HTTPS) y con protecciones contra ataques web. Nuestra única dirección oficial es <b>emicoh.github.io</b>.</p></div>
+   <div class="card rev"><div class="ic n"><svg class="ico"><use href="#i-alerta"/></svg></div><h3>Cuidado con el fraude</h3><p>EMICOH S.A. <b>no cobra</b> por ofertas de trabajo, entrevistas ni exámenes. Desconfía de mensajes que pidan dinero o datos a nombre de la empresa.</p></div>
+   <div class="card rev"><div class="ic v"><svg class="ico"><use href="#i-llave"/></svg></div><h3>Nunca pedimos contraseñas</h3><p>Nadie de la empresa te pedirá tus contraseñas, códigos de verificación ni datos de tu banco, Yape o Plin.</p></div>
+   <div class="card rev"><div class="ic r"><svg class="ico"><use href="#i-escudo"/></svg></div><h3>Datos personales</h3><p>Usamos tus datos solo para el fin con el que nos los diste, con acceso restringido, y no los vendemos ni los compartimos con terceros.</p></div>
+  </div>
+  <p class="lead rev" style="margin-top:24px;font-size:1rem">¿Recibiste un mensaje sospechoso a nombre de EMICOH S.A.? No respondas, no pagues y avísanos por nuestros canales de contacto.</p>
  </div>
 </section>
 
-<section class="band">
- <div class="wrap">
-  <h2>¿Quieres trabajar con nosotros?</h2>
-  <p>Escríbenos y déjanos tus datos.</p>
-  <a href="#contacto" class="btn" style="background:var(--tinta)">Escríbenos</a>
+<section style="padding-bottom:40px">
+ <div class="wrap bandas">
+  <div class="banda cancha rev">
+   <span class="tag" style="color:#d6f5de">Para la comunidad</span>
+   <h2>⚽ Cancha Grass – Sector Huayna</h2>
+   <p>Separa tu turno en línea y paga con Yape, Plin o efectivo. Rápido, seguro y sin filas.</p>
+   <a href="cancha/" class="btn">Reservar ahora <svg class="ico" style="width:18px;height:18px"><use href="#i-flecha"/></svg></a>
+  </div>
+  <div class="banda trabajo rev">
+   <span class="tag" style="color:#6b3d00">Trabaja con nosotros</span>
+   <h2>¿Quieres ser parte del equipo?</h2>
+   <p>Escríbenos y déjanos tus datos. Recuerda: nunca cobramos por postular.</p>
+   <a href="#contacto" class="btn oscuro">Escríbenos</a>
+  </div>
  </div>
 </section>
 
-<section class="alt-bg" id="contacto">
+<section id="contacto">
  <div class="wrap contact">
-  <div class="info">
+  <div class="info rev">
    <span class="tag">Contacto</span>
    <h2>Datos generales</h2>
-   <div class="row"><div><b>Razón social</b>Empresa Minera Corazón de Huayna S.A.</div></div>
-   <div class="row"><div><b>RUC</b>20448523811</div></div>
-   <div class="row"><div><b>Ubicación</b>Distrito de Phara, provincia de Sandia, Puno – Perú</div></div>
-   <div class="row"><div><b>Teléfono / WhatsApp</b>Por confirmar</div></div>
-   <div class="row"><div><b>Correo</b>Por confirmar</div></div>
+   <div class="row"><svg class="ico"><use href="#i-edificio"/></svg><div><b>Razón social</b>Empresa Minera Corazón de Huayna S.A.</div></div>
+   <div class="row"><svg class="ico"><use href="#i-doc"/></svg><div><b>RUC</b>20448523811</div></div>
+   <div class="row"><svg class="ico"><use href="#i-ubicacion"/></svg><div><b>Ubicación</b>Distrito de Phara, provincia de Sandia, Puno – Perú</div></div>
+   <div class="row"><svg class="ico"><use href="#i-telefono"/></svg><div><b>Teléfono / WhatsApp</b>Por confirmar</div></div>
+   <div class="row"><svg class="ico"><use href="#i-correo"/></svg><div><b>Correo</b>Por confirmar</div></div>
   </div>
-  <form id="fContacto">
+  <form id="fContacto" class="rev">
    <h3>Envíanos un mensaje</h3>
-   <input placeholder="Nombre" required>
+   <input placeholder="Nombre" required autocomplete="name">
    <input placeholder="Correo o teléfono" required>
    <textarea rows="5" placeholder="Mensaje" required></textarea>
    <button class="btn">Enviar</button>
@@ -222,10 +425,33 @@ footer img{height:70px;margin-bottom:10px}
 </section>
 
 <footer>
- <img src="img/favicon.png?v=2" alt="EMICOH S.A.">
- <p>© 2026 Empresa Minera Corazón de Huayna S.A. · Phara – Sandia – Puno</p>
+ <div class="wrap">
+  <div class="pie">
+   <div>
+    <img src="img/favicon.png?v=2" alt="EMICOH S.A." width="64" height="64">
+    <p>Empresa Minera Corazón de Huayna S.A.<br>Minería formal y responsable desde Phara, Sandia – Puno.</p>
+   </div>
+   <div>
+    <h4>La empresa</h4>
+    <a href="#nosotros">Nosotros</a><a href="#valores">Valores</a><a href="#seguridad">Seguridad</a><a href="#ambiente">Medio ambiente</a><a href="#equipo">Nuestra gente</a>
+   </div>
+   <div>
+    <h4>Servicios</h4>
+    <a href="cancha/">Reservar cancha grass</a><a href="#ciberseguridad">Ciberseguridad</a><a href="cancha/#privacidad">Privacidad</a><a href="#contacto">Contacto</a>
+   </div>
+  </div>
+  <div class="legal"><span>© 2026 EMICOH S.A. · RUC 20448523811</span><span>Phara – Sandia – Puno – Perú</span></div>
+ </div>
 </footer>
 
-<script src="sitio.js?v=1"></script>
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+ <button class="x" aria-label="Cerrar"><svg class="ico"><use href="#i-cerrar"/></svg></button>
+ <button class="ant" aria-label="Foto anterior"><svg class="ico"><use href="#i-izq"/></svg></button>
+ <img alt="">
+ <button class="sig" aria-label="Foto siguiente"><svg class="ico"><use href="#i-der"/></svg></button>
+ <p></p>
+</div>
+
+<script src="sitio.js?v=2"></script>
 </body>
 </html>
