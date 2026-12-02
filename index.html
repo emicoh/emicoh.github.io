@@ -91,9 +91,8 @@ h3{font-size:1.08rem;line-height:1.3;letter-spacing:-.1px}
 .c4{grid-template-columns:repeat(4,1fr)}
 .card{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:24px;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
-.c4{counter-reset:n}
-.c4 .card::before{counter-increment:n;content:counter(n,decimal-leading-zero);display:block;font-weight:800;font-size:.8rem;letter-spacing:1.5px;color:var(--naranja);margin-bottom:10px}
-.sec-amb .c4 .card::before{color:#a7ecb8}
+.c4 .card::before{content:"";display:block;width:34px;height:3px;border-radius:2px;background:var(--naranja);margin-bottom:16px}
+.sec-amb .c4 .card::before{background:#7fd99a}
 .card h3{margin-bottom:6px}
 .card p{color:var(--gris);font-size:.93rem}
 .valores .card{border-top:4px solid var(--cielo)}
