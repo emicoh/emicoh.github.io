@@ -51,6 +51,10 @@ a{color:inherit}
 .llegar:hover{text-decoration:underline}
 #comunicados{background:var(--fondo)}
 
+.cabeza{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.ilus{margin:0;border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra)}
+.ilus img{width:100%;height:auto}
+
 /* ---------- cabecera ---------- */
 header{position:fixed;inset:0 0 auto;z-index:50;transition:background .25s,box-shadow .25s}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
@@ -189,7 +193,7 @@ footer{background:var(--noche);color:#b6c4d0;padding:56px 0 28px;font-size:.9rem
  #menu{display:block}
 }
 @media(max-width:980px){
- .dos,.seg-top,.contact,.bandas{grid-template-columns:1fr;gap:36px}
+ .dos,.seg-top,.contact,.bandas,.cabeza{grid-template-columns:1fr;gap:36px}
  .c4{grid-template-columns:1fr 1fr}
  .datos-hero{grid-template-columns:1fr 1fr}
  .pie{grid-template-columns:1fr 1fr}.pie>div:first-child{grid-column:span 2}
@@ -282,9 +286,12 @@ footer{background:var(--noche);color:#b6c4d0;padding:56px 0 28px;font-size:.9rem
 
 <section class="fondo valores" id="valores">
  <div class="wrap">
-  <div class="rev">
-   <span class="tag">Nuestros valores</span>
-   <h2>Lo que nos guía</h2>
+  <div class="cabeza">
+   <div class="rev">
+    <span class="tag">Nuestros valores</span>
+    <h2>Lo que nos guía</h2>
+   </div>
+  <figure class="ilus rev"><picture><source type="image/webp" srcset="img/ilus/seguridad-chico.webp 800w, img/ilus/seguridad-grande.webp 1400w" sizes="(max-width:980px) 100vw, 520px"><img src="img/ilus/seguridad-grande.webp" alt="Ilustración de trabajadores mineros con equipo de protección revisando una lista de seguridad" loading="lazy" width="1400" height="781"></picture></figure>
   </div>
   <div class="cards">
    <div class="card rev"><h3>Seguridad</h3><p>La vida y la salud de nuestros trabajadores están primero.</p></div>
@@ -325,10 +332,13 @@ footer{background:var(--noche);color:#b6c4d0;padding:56px 0 28px;font-size:.9rem
 
 <section id="ambiente" class="sec-amb">
  <div class="wrap">
-  <div class="rev">
-   <span class="tag">Medio ambiente</span>
-   <h2>Cuidamos la tierra que nos da trabajo</h2>
-   <p class="lead">Trabajamos dentro del proceso de formalización minera, con instrumentos de gestión ambiental presentados ante la autoridad regional (DREM Puno). Así nuestra actividad respeta el entorno de Phara.</p>
+  <div class="cabeza">
+   <div class="rev">
+    <span class="tag">Medio ambiente</span>
+    <h2>Cuidamos la tierra que nos da trabajo</h2>
+    <p class="lead">Trabajamos dentro del proceso de formalización minera, con instrumentos de gestión ambiental presentados ante la autoridad regional (DREM Puno). Así nuestra actividad respeta el entorno de Phara.</p>
+   </div>
+  <figure class="ilus rev"><picture><source type="image/webp" srcset="img/ilus/ambiente-chico.webp 800w, img/ilus/ambiente-grande.webp 1400w" sizes="(max-width:980px) 100vw, 520px"><img src="img/ilus/ambiente-grande.webp" alt="Ilustración de un río andino limpio entre montañas, con la zona de trabajo ordenada al fondo" loading="lazy" width="1400" height="781"></picture></figure>
   </div>
   <div class="cards c4">
    <div class="card rev"><h3>Gestión ambiental</h3><p>Contamos con instrumentos de gestión ambiental (IGAC / IGAFOM) y los mantenemos actualizados según la normativa.</p></div>
@@ -361,10 +371,13 @@ footer{background:var(--noche);color:#b6c4d0;padding:56px 0 28px;font-size:.9rem
 
 <section class="fondo" id="ciberseguridad">
  <div class="wrap">
-  <div class="rev">
-   <span class="tag">Ciberseguridad</span>
-   <h2>Protegemos tu información y te ayudamos a evitar fraudes</h2>
-   <p class="lead">Así cuidamos nuestros servicios en línea y la información de las personas que se relacionan con nosotros, de acuerdo con la Ley N.° 29733 de Protección de Datos Personales.</p>
+  <div class="cabeza">
+   <div class="rev">
+    <span class="tag">Ciberseguridad</span>
+    <h2>Protegemos tu información y te ayudamos a evitar fraudes</h2>
+    <p class="lead">Así cuidamos nuestros servicios en línea y la información de las personas que se relacionan con nosotros, de acuerdo con la Ley N.° 29733 de Protección de Datos Personales.</p>
+   </div>
+  <figure class="ilus rev"><picture><source type="image/webp" srcset="img/ilus/ciberseguridad-chico.webp 800w, img/ilus/ciberseguridad-grande.webp 1400w" sizes="(max-width:980px) 100vw, 520px"><img src="img/ilus/ciberseguridad-grande.webp" alt="Ilustración de una persona usando su celular con un candado de protección" loading="lazy" width="1400" height="781"></picture></figure>
   </div>
   <div class="cards c4">
    <div class="card rev"><h3>Sitio seguro</h3><p>Nuestra web funciona solo con conexión cifrada (HTTPS) y con protecciones contra ataques web. Nuestra única dirección oficial es <b>emicoh.github.io</b>.</p></div>
@@ -395,10 +408,13 @@ footer{background:var(--noche);color:#b6c4d0;padding:56px 0 28px;font-size:.9rem
 
 <section id="comunicados">
  <div class="wrap">
-  <div class="rev">
-   <span class="tag">Comunicados</span>
-   <h2>Novedades de EMICOH S.A.</h2>
-   <p class="lead">Información oficial de la empresa para socios, trabajadores y la comunidad de Phara.</p>
+  <div class="cabeza">
+   <div class="rev">
+    <span class="tag">Comunicados</span>
+    <h2>Novedades de EMICOH S.A.</h2>
+    <p class="lead">Información oficial de la empresa para socios, trabajadores y la comunidad de Phara.</p>
+   </div>
+  <figure class="ilus rev"><picture><source type="image/webp" srcset="img/ilus/comunicados-chico.webp 800w, img/ilus/comunicados-grande.webp 1400w" sizes="(max-width:980px) 100vw, 520px"><img src="img/ilus/comunicados-grande.webp" alt="Ilustración de trabajadores con casco escuchando una charla en el campamento" loading="lazy" width="1400" height="781"></picture></figure>
   </div>
   <div class="noticias">
    <article class="noticia rev">
