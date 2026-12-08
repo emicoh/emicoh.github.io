@@ -9,7 +9,7 @@
 <title>Personal | EMICOH S.A.</title>
 <link rel="icon" href="../img/favicon.png?v=2">
 <link rel="stylesheet" href="../cancha/estilos.css?v=6">
-<link rel="stylesheet" href="personal.css?v=1">
+<link rel="stylesheet" href="personal.css?v=2">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -24,7 +24,7 @@
 <section class="hero cabeza-per">
  <div class="wrap">
   <h1>Datos del personal</h1>
-  <p>Sistema interno de EMICOH S.A. Cada trabajador ve solo sus propios datos. Solo gerencia, RRHH y SSOMA ven la información del personal.</p>
+  <p>Sistema interno de EMICOH S.A. Cada trabajador ve sus propios datos y los nombres de su bocamina. Cada socio ve a la gente de su bocamina. Gerencia, RRHH y SSOMA ven la información del personal según su función.</p>
  </div>
 </section>
 
@@ -119,6 +119,18 @@
    <div class="datos" id="fichaTrabajo"></div>
   </div>
 
+  <div class="panel oculto" id="pSocio">
+   <h2 id="socioTitulo">Mi bocamina</h2>
+   <p class="nota">Como socio ves a tu gente: datos básicos, vencimientos, salud y contacto de emergencia. No ves pagos ni documentos. Cada consulta queda registrada.</p>
+   <div class="tabla-scroll"><table id="tablaSocio"><thead><tr><th>Trabajador</th><th>DNI</th><th>Cargo</th><th>Vencimientos</th><th>Salud</th><th>Emergencia</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="panel oculto" id="pBocamina">
+   <h2 id="bocaTitulo">Mi bocamina</h2>
+   <p class="nota" id="bocaSocio"></p>
+   <div class="lista" id="bocaCompaneros"></div>
+  </div>
+
   <div class="panel oculto" id="pConsentimiento">
    <h2>Uso de tus datos personales</h2>
    <div class="regla" id="txtConsentimiento"></div>
@@ -200,6 +212,7 @@
    </div>
    <div class="tabs pestanas" id="tabsPanel">
     <button class="act" data-p="lista">Personal</button>
+    <button data-p="bocaminas">Bocaminas</button>
     <button data-p="alta" data-roles="gerente,rrhh">Registrar</button>
     <button data-p="invitacion" data-roles="gerente">Invitación</button>
     <button data-p="permisos" data-roles="gerente">Permisos</button>
@@ -207,8 +220,8 @@
    </div>
 
    <div data-pp="lista">
-    <div class="buscar"><input id="txtBuscar" placeholder="Buscar por nombre, DNI o cargo" autocomplete="off"><span class="nota" id="cuenta"></span></div>
-    <div class="tabla-scroll"><table id="tablaPersonal"><thead><tr><th>Trabajador</th><th>DNI</th><th>Cargo</th><th>Estado</th><th>Docs</th><th>Vencimientos</th></tr></thead><tbody></tbody></table></div>
+    <div class="buscar"><input id="txtBuscar" placeholder="Buscar por nombre, DNI, cargo o bocamina" autocomplete="off"><span class="nota" id="cuenta"></span></div>
+    <div class="tabla-scroll"><table id="tablaPersonal"><thead><tr><th>Trabajador</th><th>DNI</th><th>Bocamina</th><th>Cargo</th><th>Estado</th><th>Docs</th><th>Vencimientos</th></tr></thead><tbody></tbody></table></div>
    </div>
 
    <form data-pp="alta" class="oculto" id="fAlta" novalidate>
@@ -228,6 +241,16 @@
     <button class="btn" style="margin-top:14px">Registrar y generar código</button>
    </form>
 
+   <div data-pp="bocaminas" class="oculto">
+    <p class="nota">Cada bocamina tiene un socio. El socio ve a la gente de su bocamina (datos básicos, vencimientos, salud y emergencia). Solo gerencia nombra socios: abre la ficha de la persona y usa "Nombrar socio de su bocamina".</p>
+    <div class="tabla-scroll"><table id="tablaBocaminas"><thead><tr><th>Bocamina</th><th>Socio</th><th>Personas</th></tr></thead><tbody></tbody></table></div>
+    <form id="fBocamina" class="fila oculto" style="align-items:end;margin-top:14px" novalidate>
+     <div><label>Nueva bocamina</label><input name="nombre" required maxlength="60"></div>
+     <div><label>Socio (nombre, opcional)</label><input name="socio" maxlength="120"></div>
+     <div style="grid-column:1/-1"><button class="btn sec">Agregar bocamina</button></div>
+    </form>
+   </div>
+
    <div data-pp="invitacion" class="oculto">
     <p class="nota">Un solo código para que varios trabajadores pidan su ingreso. Cada solicitud queda pendiente hasta que RRHH o gerencia la apruebe. Cámbialo o anúlalo cuando ya no lo necesites.</p>
     <p id="infoInvitacion" style="margin:10px 0"></p>
@@ -239,7 +262,7 @@
    </div>
 
    <div data-pp="permisos" class="oculto">
-    <p class="nota">La persona debe tener una cuenta creada. Gerencia ve todo; RRHH ve datos, pagos y documentos; SSOMA ve salud, emergencia, examen médico, SCTR y certificados.</p>
+    <p class="nota">La persona debe tener una cuenta creada. Gerencia ve todo; RRHH ve datos, pagos y documentos, sin salud; SSOMA ve salud, emergencia, DNI, examen médico, SCTR y certificados, sin pagos.</p>
     <form id="fPermiso" class="fila" style="align-items:end" novalidate>
      <div><label>Correo de la cuenta</label><input type="email" name="email" required autocapitalize="off" spellcheck="false"></div>
      <div><label>Rol</label><select name="rol"><option value="rrhh">RRHH</option><option value="ssoma">SSOMA</option><option value="gerente">Gerencia</option></select></div>
@@ -282,6 +305,6 @@
 
 <footer>EMICOH S.A. · Sistema interno del personal · Tus datos se tratan según la Ley N.° 29733 de Protección de Datos Personales.</footer>
 
-<script type="module" src="personal.js?v=1"></script>
+<script type="module" src="personal.js?v=2"></script>
 </body>
 </html>

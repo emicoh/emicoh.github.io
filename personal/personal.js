@@ -7,10 +7,10 @@ import {
   vigilarInactividad,
 } from '../cancha/comun.js?v=3';
 
-const VERSION_CONSENTIMIENTO = 'v1-2026-12';
+const VERSION_CONSENTIMIENTO = 'v2-2026-12';
 const TEXTO_CONSENTIMIENTO = `EMICOH S.A. usará tus datos personales, de salud, de pagos y tus documentos solo para fines laborales: contratación, planillas y pagos, seguridad y salud en el trabajo (SSOMA), seguros como el SCTR, y atención de emergencias.
 
-Quién los ve: tú, gerencia y RRHH. SSOMA ve solo lo necesario para tu seguridad y salud. No los vendemos ni los compartimos con terceros, salvo cuando una ley o una autoridad lo exija.
+Quién los ve: tú y gerencia. RRHH ve tus datos, pagos y DNI, sin datos de salud. SSOMA ve tu salud, tu contacto de emergencia y tu DNI, sin pagos. El socio de tu bocamina ve tus datos básicos, vencimientos, salud y contacto de emergencia, sin pagos ni documentos. Tus compañeros de bocamina solo ven tu nombre y cargo. No los vendemos ni los compartimos con terceros, salvo cuando una ley o una autoridad lo exija.
 
 Cada vez que alguien de la empresa abre tu ficha o un documento queda registrado.
 
@@ -39,17 +39,17 @@ const ETIQUETAS = {
   grupo_sanguineo: 'Grupo sanguíneo', alergias: 'Alergias o condiciones', emergencia_nombre: 'Contacto de emergencia',
   emergencia_parentesco: 'Parentesco', emergencia_celular: 'Celular de emergencia', examen_medico_vence: 'Examen médico vence',
   sctr_vence: 'SCTR vence', banco: 'Banco', cuenta: 'Número de cuenta', cci: 'CCI', sistema_pension: 'Sistema de pensión',
-  cuspp: 'CUSPP', consentimiento_en: 'Aceptó el uso de datos', motivo_baja: 'Motivo de baja',
+  cuspp: 'CUSPP', procedencia: 'Procedencia', bocamina: 'Bocamina', consentimiento_en: 'Aceptó el uso de datos', motivo_baja: 'Motivo de baja',
 };
 const GRUPOS = [
   ['Datos personales', ['dni', 'nombres', 'apellidos', 'fecha_nacimiento', 'estado_civil', 'celular', 'direccion']],
-  ['Trabajo', ['cargo', 'area', 'fecha_ingreso', 'motivo_baja']],
+  ['Trabajo', ['bocamina', 'cargo', 'area', 'procedencia', 'fecha_ingreso', 'motivo_baja']],
   ['Salud y emergencia', ['grupo_sanguineo', 'alergias', 'emergencia_nombre', 'emergencia_parentesco', 'emergencia_celular', 'examen_medico_vence', 'sctr_vence']],
   ['Pagos y pensión', ['banco', 'cuenta', 'cci', 'sistema_pension', 'cuspp']],
   ['Registro', ['consentimiento_en']],
 ];
 
-let usuario = null, estado = null, rol = null, miFicha = null, fichaAbierta = null;
+let usuario = null, estado = null, rol = null, esSocio = false, miFicha = null, fichaAbierta = null;
 
 // ---------- utilidades ----------
 const fecha = d => d ? new Date(d.length === 10 ? d + 'T12:00:00' : d).toLocaleDateString('es-PE', { timeZone: 'America/Lima', day: '2-digit', month: 'short', year: 'numeric' }) : '';
@@ -128,7 +128,7 @@ async function cargar() {
   if (!usuario) { mostrar('#vLogin'); return; }
   try {
     const st = await rpc('per_estado');
-    estado = st.estado; rol = st.rol || null;
+    estado = st.estado; rol = st.rol || null; esSocio = !!st.es_socio;
   } catch (e) { toast(msgError(e), 'error'); return; }
   const tieneFicha = estado === 'pendiente' || estado === 'activo';
   if (rol && tieneFicha) { mostrar(['#vSelector', '#vPanel']); iniciarPanel(); return; }
@@ -241,16 +241,42 @@ async function cargarFicha() {
   $('#fichaSub').textContent = `DNI ${f.dni}`;
   $('#fichaEstado').innerHTML = chip(f.estado);
   $('#avisoPendiente').classList.toggle('oculto', f.estado !== 'pendiente');
-  $('#fichaTrabajo').innerHTML = `<span>Cargo</span><b>${esc(f.cargo || 'Por asignar')}</b><span>Área</span><b>${esc(f.area || 'Por asignar')}</b><span>Ingreso</span><b>${esc(fecha(f.fecha_ingreso) || 'Por registrar')}</b>`;
+  $('#fichaTrabajo').innerHTML = `<span>Bocamina</span><b>${esc(f.bocamina || 'Por asignar')}</b><span>Cargo</span><b>${esc(f.cargo || 'Por asignar')}</b><span>Área</span><b>${esc(f.area || 'Por asignar')}</b><span>Ingreso</span><b>${esc(fecha(f.fecha_ingreso) || 'Por registrar')}</b>`;
   const acepto = !!f.consentimiento_en;
   $('#pConsentimiento').classList.toggle('oculto', acepto);
   $('#fFicha').classList.toggle('oculto', !acepto);
   $('#pDocumentos').classList.toggle('oculto', !acepto);
   $('#pCuenta').classList.remove('oculto');
+  pintarBocamina(f);
   if (acepto) {
     $$('#fFicha [name]').forEach(i => { i.value = f[i.name] ?? ''; });
     pintarMisDocs();
   }
+}
+async function pintarBocamina(f) {
+  $('#pBocamina').classList.add('oculto'); $('#pSocio').classList.add('oculto');
+  if (f.estado !== 'activo') return;
+  try {
+    if (esSocio) {
+      const s = await rpc('per_socio_lista');
+      $('#socioTitulo').textContent = 'Mi bocamina: ' + s.bocamina;
+      $('#tablaSocio tbody').innerHTML = s.personal.map(p => `<tr>
+        <td><b>${esc(p.nombre)}</b>${p.celular ? `<br><small class="nota">${esc(p.celular)}</small>` : ''}${p.estado !== 'activo' ? '<br>' + chip(p.estado) : ''}</td>
+        <td>${esc(p.dni)}</td><td>${esc(p.cargo || '')}</td>
+        <td>${vencimiento('Examen', p.examen_medico_vence) || ''}${vencimiento('SCTR', p.sctr_vence) || ''}${!p.examen_medico_vence && !p.sctr_vence ? '<small class="nota">Sin datos</small>' : ''}</td>
+        <td>${esc(p.grupo_sanguineo || '-')}${p.alergias ? `<br><small>${esc(p.alergias)}</small>` : ''}</td>
+        <td>${p.emergencia_nombre ? `${esc(p.emergencia_nombre)}${p.emergencia_parentesco ? ' (' + esc(p.emergencia_parentesco) + ')' : ''}<br><small>${esc(p.emergencia_celular || '')}</small>` : '-'}</td></tr>`).join('')
+        || '<tr><td colspan="6" class="vacio">Sin personal registrado</td></tr>';
+      $('#pSocio').classList.remove('oculto');
+      return;
+    }
+    const b = await rpc('per_mi_bocamina');
+    if (!b) return;
+    $('#bocaTitulo').textContent = 'Mi bocamina: ' + b.bocamina;
+    $('#bocaSocio').textContent = b.socio ? 'Socio: ' + b.socio : '';
+    $('#bocaCompaneros').innerHTML = b.companeros.map(c => `<div class="item"><b>${esc(c.nombre)}</b> <small class="nota">${esc(c.cargo || '')}</small></div>`).join('') || '<p class="nota">Todavía no hay compañeros registrados.</p>';
+    $('#pBocamina').classList.remove('oculto');
+  } catch (e) { toast(msgError(e), 'error'); }
 }
 $('#txtConsentimiento').textContent = TEXTO_CONSENTIMIENTO;
 $('#btnConsentir').onclick = () => {
@@ -330,13 +356,13 @@ $$('#vSelector button').forEach(b => b.onclick = async () => {
 // ---------- panel de autoridades ----------
 let panelListo = false, filasPersonal = [];
 function iniciarPanel() {
-  $('#panelRol').textContent = 'Tu rol: ' + ROLES[rol] + (rol === 'ssoma' ? '. Ves datos de salud, emergencia y documentos de seguridad.' : rol === 'rrhh' ? '. Ves datos, pagos y documentos del personal, sin datos de salud.' : '. Ves toda la información.');
+  $('#panelRol').textContent = 'Tu rol: ' + ROLES[rol] + (rol === 'ssoma' ? '. Ves datos de salud, emergencia, DNI y documentos de seguridad. No ves pagos.' : rol === 'rrhh' ? '. Ves datos, pagos y documentos del personal, sin datos de salud.' : '. Ves toda la información.');
   $$('#tabsPanel button').forEach(b => b.classList.toggle('oculto', !!b.dataset.roles && !b.dataset.roles.split(',').includes(rol)));
   if (panelListo) return; panelListo = true;
   $$('#tabsPanel button').forEach(b => b.onclick = () => {
     $$('#tabsPanel button').forEach(x => x.classList.toggle('act', x === b));
     $$('[data-pp]').forEach(p => p.classList.toggle('oculto', p.dataset.pp !== b.dataset.p));
-    ({ lista: cargarLista, invitacion: cargarInvitacion, permisos: cargarPermisos, bitacora: cargarBitacora }[b.dataset.p] || (() => {}))();
+    ({ lista: cargarLista, bocaminas: cargarBocaminas, invitacion: cargarInvitacion, permisos: cargarPermisos, bitacora: cargarBitacora }[b.dataset.p] || (() => {}))();
   });
   let t; $('#txtBuscar').oninput = () => { clearTimeout(t); t = setTimeout(cargarLista, 300); };
   cargarLista();
@@ -348,9 +374,9 @@ async function cargarLista() {
     const tb = $('#tablaPersonal tbody');
     tb.innerHTML = filasPersonal.length ? filasPersonal.map(r => `<tr data-id="${r.id}">
       <td><b>${esc(r.nombre)}</b>${r.area ? `<br><small class="nota">${esc(r.area)}</small>` : ''}</td>
-      <td>${esc(r.dni)}</td><td>${esc(r.cargo || '')}</td><td>${chip(r.estado)}</td><td>${r.docs}</td>
+      <td>${esc(r.dni)}</td><td>${esc(r.bocamina || '')}${r.es_socio ? '<br><span class="chip azul">Socio</span>' : ''}</td><td>${esc(r.cargo || '')}</td><td>${chip(r.estado)}</td><td>${r.docs}</td>
       <td>${vencimiento('Examen', r.examen_medico_vence)}${vencimiento('SCTR', r.sctr_vence)}</td></tr>`).join('')
-      : '<tr><td colspan="6" class="vacio">Sin resultados</td></tr>';
+      : '<tr><td colspan="7" class="vacio">Sin resultados</td></tr>';
     $$('tr[data-id]', tb).forEach(tr => tr.onclick = () => abrirFicha(Number(tr.dataset.id)));
   });
 }
@@ -360,7 +386,7 @@ async function abrirFicha(id) {
     const f = await rpc('per_ficha', { p_id: id });
     fichaAbierta = f;
     $('#mfNombre').textContent = `${f.apellidos}, ${f.nombres}`;
-    $('#mfSub').innerHTML = `DNI ${esc(f.dni)} · ${chip(f.estado)} · ${f.tiene_cuenta ? 'con cuenta' : 'sin cuenta todavía'}`;
+    $('#mfSub').innerHTML = `DNI ${esc(f.dni)}${f.es_socio_de ? ' · Socio de ' + esc(f.es_socio_de) : ''} · ${chip(f.estado)} · ${f.tiene_cuenta ? 'con cuenta' : 'sin cuenta todavía'}`;
     const puedeGestionar = rol === 'gerente' || rol === 'rrhh';
     const acc = [];
     if (puedeGestionar) {
@@ -368,6 +394,9 @@ async function abrirFicha(id) {
       if (f.estado === 'preinscrito') acc.push(['Generar código personal', 'codigo', 'azul']);
       if (f.tiene_cuenta && f.estado !== 'baja') acc.push(['Código para recuperar contraseña', 'recuperar', 'sec']);
       acc.push(['Editar cargo y datos de trabajo', 'editar', 'sec']);
+      acc.push(['Cambiar bocamina', 'bocamina', 'sec']);
+      if (rol === 'gerente' && f.estado !== 'baja' && f.bocamina && !f.es_socio_de) acc.push(['Nombrar socio de su bocamina', 'socio', 'sec']);
+      if (rol === 'gerente' && f.es_socio_de) acc.push(['Quitar como socio', 'quitarsocio', 'sec']);
       acc.push(f.estado === 'baja' ? ['Reactivar', 'reactivar', 'sec'] : ['Dar de baja', 'baja', 'rojo']);
     }
     $('#mfAcciones').innerHTML = acc.map(([t, a, c]) => `<button class="btn chico ${c}" data-acc="${a}">${t}</button>`).join('');
@@ -383,7 +412,7 @@ async function abrirFicha(id) {
       }).join('')}</div></div>`;
     }).join('');
     $('#mfCuerpo').innerHTML = grupos + `<div class="grupo"><h3>Documentos</h3><div class="docs" id="mfDocs"></div></div>`;
-    const permitidos = { gerente: Object.keys(DOCS), rrhh: ['foto', 'dni_frente', 'dni_reverso', 'sctr', 'certificado'], ssoma: ['foto', 'examen_medico', 'sctr', 'certificado'] }[rol];
+    const permitidos = { gerente: Object.keys(DOCS), rrhh: ['foto', 'dni_frente', 'dni_reverso', 'sctr', 'certificado'], ssoma: ['foto', 'dni_frente', 'dni_reverso', 'examen_medico', 'sctr', 'certificado'] }[rol];
     const cont = $('#mfDocs');
     tarjetasDocs(cont, f.archivos || [], puedeGestionar && f.estado !== 'baja', async (tipo, file) => {
       await subirDocumento(f.id, tipo, file); await abrirFicha(f.id);
@@ -412,6 +441,22 @@ async function accionFicha(a) {
       verCodigo('Código para recuperar contraseña', c, 'Verifica su DNI en persona antes de entregarlo. Vale 30 minutos y una sola vez. Lo escribe en "Olvidé mi contraseña".');
       return;
     }
+    if (a === 'bocamina') {
+      const bs = await rpc('per_bocaminas');
+      const n = prompt('Escribe el nombre de la bocamina (vacío para quitarla):\n' + bs.map(b => b.nombre).join(', '), f.bocamina || '');
+      if (n === null) return;
+      const b = bs.find(x => x.nombre === n.trim().toUpperCase());
+      if (n.trim() && !b) throw new Error('No existe una bocamina con ese nombre');
+      await rpc('per_asignar_bocamina', { p_id: f.id, p_bocamina: b ? b.id : null }); toast('Bocamina actualizada');
+    }
+    if (a === 'socio' || a === 'quitarsocio') {
+      const bs = await rpc('per_bocaminas');
+      const b = bs.find(x => x.nombre === (a === 'socio' ? f.bocamina : f.es_socio_de));
+      if (!b) throw new Error('Bocamina no encontrada');
+      if (a === 'socio' && !confirm(`${f.nombres} ${f.apellidos} será socio de ${b.nombre} y verá los datos básicos, vencimientos, salud y emergencia de esa bocamina. ¿Continuar?`)) return;
+      if (a === 'quitarsocio' && !confirm(`¿Quitar a ${f.nombres} ${f.apellidos} como socio de ${b.nombre}?`)) return;
+      await rpc('per_asignar_socio', { p_bocamina: b.id, p_personal: a === 'socio' ? f.id : null }); toast('Listo');
+    }
     if (a === 'editar') {
       const cargo = prompt('Cargo', f.cargo || ''); if (cargo === null) return;
       const area = prompt('Área', f.area || ''); if (area === null) return;
@@ -433,6 +478,24 @@ $('#fAlta').onsubmit = e => {
     verCodigo(`Código personal de ${d.nombres.trim()}`, c, `Entrégaselo en persona. Vale 7 días y una sola vez. El trabajador entra a emicoh.github.io/personal, crea su cuenta y escribe su DNI (${d.dni}) y este código.`);
     f.reset();
   });
+};
+
+async function cargarBocaminas() {
+  $('#fBocamina').classList.toggle('oculto', rol !== 'gerente');
+  await ocupado($('[data-pp=bocaminas]'), async () => {
+    const l = await rpc('per_bocaminas');
+    $('#tablaBocaminas tbody').innerHTML = l.map(b => `<tr data-boca="${esc(b.nombre)}"><td><b>${esc(b.nombre)}</b></td>
+      <td>${esc(b.socio_nombre || '-')}${b.socio_id ? (b.socio_cuenta ? ' <span class="chip verde">con cuenta</span>' : ' <span class="chip amarillo">sin cuenta</span>') : ' <small class="nota">(sin nombrar)</small>'}</td>
+      <td>${b.personas}</td></tr>`).join('') || '<tr><td colspan="3" class="vacio">Sin bocaminas</td></tr>';
+    $$('tr[data-boca]', $('#tablaBocaminas')).forEach(tr => tr.onclick = () => {
+      $('#txtBuscar').value = tr.dataset.boca; $('#tabsPanel button[data-p=lista]').click();
+    });
+  });
+}
+$('#fBocamina').onsubmit = e => {
+  e.preventDefault();
+  const f = e.target, d = datosForm(f);
+  ocupado(f, async () => { await rpc('per_nueva_bocamina', { p_nombre: d.nombre, p_socio_nombre: d.socio }); toast('Bocamina agregada'); f.reset(); cargarBocaminas(); });
 };
 
 async function cargarInvitacion() {
@@ -481,6 +544,7 @@ const ACCIONES = {
   'invitacion:nueva': 'Generó código de invitación', 'invitacion:anulada': 'Anuló la invitación', 'invitacion:fallida': 'Invitación equivocada',
   'recuperacion:codigo_emitido': 'Generó código de recuperación', 'datos:exportados': 'Descargó copia de los datos',
   'permiso:gerente': 'Dio permiso de gerencia', 'permiso:rrhh': 'Dio permiso de RRHH', 'permiso:ssoma': 'Dio permiso de SSOMA', 'permiso:quitado': 'Quitó un permiso',
+  'socio:vio_bocamina': 'El socio vio su bocamina', 'ficha:bocamina': 'Cambió de bocamina', 'bocamina:socio': 'Nombró o quitó socio', 'bocamina:nueva': 'Agregó una bocamina',
 };
 const DOC_NOMBRE = Object.fromEntries(Object.entries(DOCS).map(([k, v]) => [k, v.t]));
 async function cargarBitacora() {
@@ -495,7 +559,7 @@ $('#btnBitacora').onclick = cargarBitacora;
 $('#btnExportar').onclick = () => ocupado($('[data-pp=bitacora]'), async () => {
   if (!confirm('Se descargará un archivo con los datos de todo el personal. Guárdalo en un lugar seguro y no lo compartas. ¿Continuar?')) return;
   const filas = await rpc('per_exportar');
-  const cols = ['id', 'estado', 'dni', 'apellidos', 'nombres', 'fecha_nacimiento', 'estado_civil', 'celular', 'direccion', 'cargo', 'area', 'fecha_ingreso',
+  const cols = ['id', 'estado', 'bocamina', 'dni', 'apellidos', 'nombres', 'fecha_nacimiento', 'procedencia', 'estado_civil', 'celular', 'direccion', 'cargo', 'area', 'fecha_ingreso',
     'grupo_sanguineo', 'alergias', 'emergencia_nombre', 'emergencia_parentesco', 'emergencia_celular', 'examen_medico_vence', 'sctr_vence',
     'banco', 'cuenta', 'cci', 'sistema_pension', 'cuspp', 'consentimiento_en', 'motivo_baja'];
   const celda = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
