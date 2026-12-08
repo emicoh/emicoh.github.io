@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js; connect-src 'self' https://xonmlmdrkllpwfdedwqx.supabase.co wss://xonmlmdrkllpwfdedwqx.supabase.co; img-src 'self' data: blob: https://xonmlmdrkllpwfdedwqx.supabase.co; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Personal | EMICOH S.A.</title>
+<link rel="icon" href="../img/favicon.png?v=2">
+<link rel="stylesheet" href="../cancha/estilos.css?v=6">
+<link rel="stylesheet" href="personal.css?v=1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="../"><img src="../img/favicon.png?v=2" alt="EMICOH S.A."><span>Personal<small>EMICOH S.A. · Acceso interno</small></span></a>
+  <div class="usuario" id="zonaUsuario"></div>
+ </div>
+</header>
+
+<section class="hero cabeza-per">
+ <div class="wrap">
+  <h1>Datos del personal</h1>
+  <p>Sistema interno de EMICOH S.A. Cada trabajador ve solo sus propios datos. Solo gerencia, RRHH y SSOMA ven la información del personal.</p>
+ </div>
+</section>
+
+<main class="wrap">
+
+ <!-- SIN SESIÓN -->
+ <div class="panel oculto" id="vLogin">
+  <h2>Ingresar</h2>
+  <div class="tabs"><button class="act" data-tab="login">Ingresar</button><button data-tab="registro">Crear cuenta</button><button data-tab="recuperar">Olvidé mi contraseña</button></div>
+  <form id="fLogin" novalidate>
+   <label for="lgEmail">Correo electrónico</label><input id="lgEmail" type="email" name="email" required autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false">
+   <label for="lgClave">Contraseña</label><input id="lgClave" type="password" name="password" required autocomplete="current-password">
+   <label class="check" style="margin-top:12px"><input type="checkbox" name="mantener" id="lgMantener"> <span>Mantener mi sesión en este dispositivo<br><small class="nota">Solo en tu propio celular. Nunca en equipos prestados.</small></span></label>
+   <button class="btn full" style="margin-top:14px">Ingresar</button>
+   <p class="nota oculto" id="lgEspera" style="text-align:center;color:var(--rojo)"></p>
+   <p class="nota">Si ya tienes cuenta en la reserva de la cancha, usa el mismo correo y contraseña.</p>
+  </form>
+  <form id="fRegistro" class="oculto" novalidate>
+   <div class="fila">
+    <div><label>Nombres</label><input name="nombres" required maxlength="80" autocomplete="given-name"></div>
+    <div><label>Apellidos</label><input name="apellidos" required maxlength="80" autocomplete="family-name"></div>
+   </div>
+   <div class="fila">
+    <div><label>DNI</label><input name="dni" required inputmode="numeric" maxlength="8" autocomplete="off"></div>
+    <div><label>Celular</label><input name="celular" required inputmode="numeric" maxlength="9" autocomplete="tel-national"></div>
+   </div>
+   <label>Correo electrónico</label><input type="email" name="email" required autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false">
+   <label>Contraseña</label><input type="password" name="password" required minlength="8" maxlength="72" autocomplete="new-password" data-fuerza>
+   <label>Repite la contraseña</label><input type="password" name="password2" required minlength="8" maxlength="72" autocomplete="new-password">
+   <button class="btn full" style="margin-top:16px">Crear mi cuenta</button>
+   <p class="nota">Crear la cuenta no da acceso a los datos de la empresa. Después necesitas tu código personal o el código de invitación que te da RRHH.</p>
+  </form>
+  <form id="fRecuperar" class="oculto" novalidate>
+   <p class="nota">Pide tu código de recuperación a RRHH o gerencia, en persona y con tu DNI. Sirve una sola vez y vence en 30 minutos.</p>
+   <label>Correo de tu cuenta</label><input type="email" name="email" required autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false">
+   <label>Código de recuperación</label><input name="codigo" class="mono" required maxlength="9" placeholder="XXXX-XXXX" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false">
+   <label>Nueva contraseña</label><input type="password" name="password" required minlength="8" maxlength="72" autocomplete="new-password" data-fuerza>
+   <label>Repite la nueva contraseña</label><input type="password" name="password2" required minlength="8" maxlength="72" autocomplete="new-password">
+   <button class="btn full" style="margin-top:16px">Cambiar contraseña y entrar</button>
+  </form>
+ </div>
+
+ <!-- CON SESIÓN, SIN FICHA -->
+ <div class="panel oculto" id="vSinFicha">
+  <h2>Vincula tu cuenta</h2>
+  <p class="nota">Tu cuenta todavía no está registrada como personal de EMICOH S.A. Usa una de estas dos opciones.</p>
+  <div class="dos-col">
+   <form id="fActivar" class="bloque" novalidate>
+    <h3>Tengo mi código personal</h3>
+    <p class="nota">RRHH te registró y te dio un código de 8 caracteres.</p>
+    <label>Tu DNI</label><input name="dni" required inputmode="numeric" maxlength="8" autocomplete="off">
+    <label>Código personal</label><input name="codigo" class="mono" required maxlength="9" placeholder="XXXX-XXXX" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false">
+    <button class="btn full" style="margin-top:14px">Activar</button>
+   </form>
+   <form id="fUnirme" class="bloque" novalidate>
+    <h3>Tengo el código de invitación</h3>
+    <p class="nota">Tu solicitud quedará en revisión hasta que RRHH la apruebe.</p>
+    <label>Código de invitación</label><input name="codigo" class="mono" required maxlength="9" placeholder="XXXX-XXXX" autocapitalize="characters" spellcheck="false">
+    <label>DNI</label><input name="dni" required inputmode="numeric" maxlength="8" autocomplete="off">
+    <div class="fila">
+     <div><label>Nombres</label><input name="nombres" required maxlength="80"></div>
+     <div><label>Apellidos</label><input name="apellidos" required maxlength="80"></div>
+    </div>
+    <button class="btn full" style="margin-top:14px">Enviar solicitud</button>
+   </form>
+  </div>
+ </div>
+
+ <!-- BAJA -->
+ <div class="panel oculto" id="vBaja">
+  <h2>Acceso cerrado</h2>
+  <p>Tu ficha de personal está dada de baja. Si crees que es un error, comunícate con RRHH.</p>
+ </div>
+
+ <!-- SELECTOR PARA AUTORIDADES QUE TAMBIÉN TIENEN FICHA -->
+ <div class="selector oculto" id="vSelector">
+  <button class="btn chico" data-vista="panel">Panel de autoridades</button>
+  <button class="btn chico sec" data-vista="ficha">Mi ficha</button>
+ </div>
+
+ <!-- MI FICHA -->
+ <div class="oculto" id="vFicha">
+  <div class="panel">
+   <div class="top-ficha">
+    <div>
+     <h2 id="fichaNombre">Mi ficha</h2>
+     <p class="nota" id="fichaSub"></p>
+    </div>
+    <span id="fichaEstado"></span>
+   </div>
+   <div class="aviso oculto" id="avisoPendiente">Tu solicitud está en revisión. Ya puedes llenar tus datos; podrás subir documentos cuando RRHH la apruebe.</div>
+   <div class="datos" id="fichaTrabajo"></div>
+  </div>
+
+  <div class="panel oculto" id="pConsentimiento">
+   <h2>Uso de tus datos personales</h2>
+   <div class="regla" id="txtConsentimiento"></div>
+   <label class="check" style="margin-top:12px"><input type="checkbox" id="chkConsentimiento"> <span>Leí y acepto que EMICOH S.A. use mis datos y documentos para los fines indicados.</span></label>
+   <button class="btn" style="margin-top:12px" id="btnConsentir">Aceptar y continuar</button>
+  </div>
+
+  <form class="panel oculto" id="fFicha" novalidate>
+   <h2>Datos personales</h2>
+   <div class="fila">
+    <div><label>Fecha de nacimiento</label><input type="date" name="fecha_nacimiento" min="1940-01-01" max="2012-12-31"></div>
+    <div><label>Estado civil</label><select name="estado_civil"><option value="">Elegir</option><option>Soltero(a)</option><option>Casado(a)</option><option>Conviviente</option><option>Divorciado(a)</option><option>Viudo(a)</option></select></div>
+   </div>
+   <div class="fila">
+    <div><label>Celular</label><input name="celular" inputmode="numeric" maxlength="9" autocomplete="tel-national"></div>
+    <div><label>Dirección</label><input name="direccion" maxlength="200" autocomplete="street-address"></div>
+   </div>
+
+   <h2 class="sub">Salud y emergencia</h2>
+   <div class="fila">
+    <div><label>Grupo sanguíneo</label><select name="grupo_sanguineo"><option value="">Elegir</option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>No sé</option></select></div>
+    <div><label>Alergias o condiciones</label><input name="alergias" maxlength="300" placeholder="Ninguna"></div>
+   </div>
+   <div class="fila">
+    <div><label>Contacto de emergencia</label><input name="emergencia_nombre" maxlength="120" placeholder="Nombre completo"></div>
+    <div><label>Parentesco</label><input name="emergencia_parentesco" maxlength="40"></div>
+   </div>
+   <div class="fila">
+    <div><label>Celular de emergencia</label><input name="emergencia_celular" inputmode="numeric" maxlength="9"></div>
+    <div></div>
+   </div>
+   <div class="fila">
+    <div><label>Examen médico vence</label><input type="date" name="examen_medico_vence"></div>
+    <div><label>SCTR vence</label><input type="date" name="sctr_vence"></div>
+   </div>
+
+   <h2 class="sub">Pagos y pensión</h2>
+   <div class="fila">
+    <div><label>Banco</label><select name="banco"><option value="">Elegir</option><option>BCP</option><option>Interbank</option><option>BBVA</option><option>Scotiabank</option><option>Banco de la Nación</option><option>Caja Arequipa</option><option>Caja Cusco</option><option>Caja Huancayo</option><option>Otro</option></select></div>
+    <div><label>Número de cuenta</label><input name="cuenta" inputmode="numeric" maxlength="30" autocomplete="off"></div>
+   </div>
+   <div class="fila">
+    <div><label>CCI (20 números)</label><input name="cci" inputmode="numeric" maxlength="24" autocomplete="off"></div>
+    <div><label>Sistema de pensión</label><select name="sistema_pension"><option value="">Elegir</option><option>ONP</option><option>AFP Integra</option><option>AFP Prima</option><option>AFP Profuturo</option><option>AFP Habitat</option></select></div>
+   </div>
+   <div class="fila">
+    <div><label>CUSPP (si estás en AFP)</label><input name="cuspp" maxlength="12" autocapitalize="characters" autocomplete="off"></div>
+    <div></div>
+   </div>
+   <p class="nota">Nunca te pediremos la clave de tu banco, tu token ni códigos de Yape o Plin.</p>
+   <button class="btn" style="margin-top:16px">Guardar mis datos</button>
+  </form>
+
+  <div class="panel oculto" id="pDocumentos">
+   <h2>Mis documentos</h2>
+   <p class="nota">Fotos en JPG o PNG, o documentos en PDF, hasta 8 MB. A las fotos se les quitan los datos ocultos (como la ubicación) antes de subirlas.</p>
+   <div class="docs" id="misDocs"></div>
+  </div>
+
+  <div class="panel oculto" id="pCuenta">
+   <h2>Mi contraseña</h2>
+   <form id="fCambiar" novalidate>
+    <input type="email" name="email" autocomplete="username" class="oculto" tabindex="-1" aria-hidden="true">
+    <label>Contraseña actual</label><input type="password" name="actual" required autocomplete="current-password">
+    <div class="fila">
+     <div><label>Nueva contraseña</label><input type="password" name="password" required minlength="8" maxlength="72" autocomplete="new-password" data-fuerza></div>
+     <div><label>Repite la nueva</label><input type="password" name="password2" required minlength="8" maxlength="72" autocomplete="new-password"></div>
+    </div>
+    <button class="btn sec" style="margin-top:14px">Cambiar contraseña</button>
+   </form>
+  </div>
+ </div>
+
+ <!-- PANEL DE AUTORIDADES -->
+ <div class="oculto" id="vPanel">
+  <div class="panel">
+   <div class="top-ficha">
+    <div><h2>Panel de autoridades</h2><p class="nota" id="panelRol"></p></div>
+   </div>
+   <div class="tabs pestanas" id="tabsPanel">
+    <button class="act" data-p="lista">Personal</button>
+    <button data-p="alta" data-roles="gerente,rrhh">Registrar</button>
+    <button data-p="invitacion" data-roles="gerente">Invitación</button>
+    <button data-p="permisos" data-roles="gerente">Permisos</button>
+    <button data-p="bitacora" data-roles="gerente">Bitácora</button>
+   </div>
+
+   <div data-pp="lista">
+    <div class="buscar"><input id="txtBuscar" placeholder="Buscar por nombre, DNI o cargo" autocomplete="off"><span class="nota" id="cuenta"></span></div>
+    <div class="tabla-scroll"><table id="tablaPersonal"><thead><tr><th>Trabajador</th><th>DNI</th><th>Cargo</th><th>Estado</th><th>Docs</th><th>Vencimientos</th></tr></thead><tbody></tbody></table></div>
+   </div>
+
+   <form data-pp="alta" class="oculto" id="fAlta" novalidate>
+    <p class="nota">Registra al trabajador y dale su código personal. Con ese código activa su cuenta desde su celular.</p>
+    <div class="fila">
+     <div><label>DNI</label><input name="dni" required inputmode="numeric" maxlength="8" autocomplete="off"></div>
+     <div><label>Fecha de ingreso</label><input type="date" name="fecha_ingreso"></div>
+    </div>
+    <div class="fila">
+     <div><label>Nombres</label><input name="nombres" required maxlength="80"></div>
+     <div><label>Apellidos</label><input name="apellidos" required maxlength="80"></div>
+    </div>
+    <div class="fila">
+     <div><label>Cargo</label><input name="cargo" maxlength="80"></div>
+     <div><label>Área</label><input name="area" maxlength="80"></div>
+    </div>
+    <button class="btn" style="margin-top:14px">Registrar y generar código</button>
+   </form>
+
+   <div data-pp="invitacion" class="oculto">
+    <p class="nota">Un solo código para que varios trabajadores pidan su ingreso. Cada solicitud queda pendiente hasta que RRHH o gerencia la apruebe. Cámbialo o anúlalo cuando ya no lo necesites.</p>
+    <p id="infoInvitacion" style="margin:10px 0"></p>
+    <div class="fila" style="align-items:end">
+     <div><label>Válido por (días)</label><input type="number" id="diasInvitacion" min="1" max="30" value="7"></div>
+     <div><button class="btn full" id="btnInvitacion">Generar nuevo código</button></div>
+    </div>
+    <button class="btn chico rojo" style="margin-top:12px" id="btnAnularInv">Anular código actual</button>
+   </div>
+
+   <div data-pp="permisos" class="oculto">
+    <p class="nota">La persona debe tener una cuenta creada. Gerencia ve todo; RRHH ve datos, pagos y documentos; SSOMA ve salud, emergencia, examen médico, SCTR y certificados.</p>
+    <form id="fPermiso" class="fila" style="align-items:end" novalidate>
+     <div><label>Correo de la cuenta</label><input type="email" name="email" required autocapitalize="off" spellcheck="false"></div>
+     <div><label>Rol</label><select name="rol"><option value="rrhh">RRHH</option><option value="ssoma">SSOMA</option><option value="gerente">Gerencia</option></select></div>
+     <div style="grid-column:1/-1"><button class="btn">Dar permiso</button></div>
+    </form>
+    <div class="lista" id="listaPermisos" style="margin-top:14px"></div>
+   </div>
+
+   <div data-pp="bitacora" class="oculto">
+    <div class="acciones-fila">
+     <button class="btn chico sec" id="btnBitacora">Actualizar</button>
+     <button class="btn chico sec" id="btnExportar">Descargar copia de los datos (CSV)</button>
+    </div>
+    <div class="tabla-scroll"><table id="tablaBitacora"><thead><tr><th>Fecha</th><th>Quién</th><th>Acción</th><th>Trabajador</th></tr></thead><tbody></tbody></table></div>
+   </div>
+  </div>
+ </div>
+</main>
+
+<!-- MODAL: ficha de un trabajador (autoridades) -->
+<div class="modal" id="mFicha">
+ <div class="caja ancha">
+  <button class="cerrar" data-cerrar="#mFicha" aria-label="Cerrar">×</button>
+  <h2 id="mfNombre"></h2>
+  <p class="nota" id="mfSub"></p>
+  <div id="mfAcciones" class="acciones-fila"></div>
+  <div id="mfCuerpo"></div>
+ </div>
+</div>
+
+<!-- MODAL: código generado -->
+<div class="modal" id="mCodigo">
+ <div class="caja">
+  <button class="cerrar" data-cerrar="#mCodigo" aria-label="Cerrar">×</button>
+  <h2 id="mcTitulo">Código</h2>
+  <div class="codigo" id="mcCodigo"></div>
+  <p class="nota" id="mcNota"></p>
+ </div>
+</div>
+
+<footer>EMICOH S.A. · Sistema interno del personal · Tus datos se tratan según la Ley N.° 29733 de Protección de Datos Personales.</footer>
+
+<script type="module" src="personal.js?v=1"></script>
+</body>
+</html>
