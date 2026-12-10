@@ -142,6 +142,8 @@ h3{font-size:1.08rem;line-height:1.3;letter-spacing:-.1px}
 .galeria button:nth-child(4){grid-column:span 2}
 .galeria img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .galeria button:hover img{transform:scale(1.04)}
+.galeria.g5 button:nth-child(4){grid-column:auto}
+.banda.cancha{background:linear-gradient(135deg,rgba(15,80,40,.92),rgba(22,115,58,.78)),url(img/fotos/cancha-aerea-2-chico.webp) center/cover}
 .galeria span{position:absolute;left:12px;bottom:12px;background:rgba(10,28,42,.7);color:#fff;font-size:.8rem;padding:6px 12px;border-radius:10px;backdrop-filter:blur(4px)}
 .visor{position:fixed;inset:0;z-index:100;background:rgba(5,14,22,.92);display:none;align-items:center;justify-content:center;padding:20px}
 .visor.abierto{display:flex}
@@ -196,6 +198,7 @@ footer{background:var(--noche);color:#b6c4d0;padding:56px 0 28px;font-size:.9rem
  .galeria{grid-template-columns:1fr 1fr;grid-template-rows:260px 170px 170px}
  .galeria button:first-child{grid-column:span 2;grid-row:auto}
  .galeria button:nth-child(4){grid-column:span 2}
+ .galeria.g5 button:nth-child(4){grid-column:auto}
 }
 @media(max-width:560px){
  section{padding:70px 0}
@@ -376,6 +379,24 @@ footer{background:var(--noche);color:#b6c4d0;padding:56px 0 28px;font-size:.9rem
  </div>
 </section>
 
+<section id="cancha-huayna" class="fondo">
+ <div class="wrap">
+  <div class="rev">
+   <span class="tag">Para la comunidad</span>
+   <h2>Inauguramos la cancha grass del sector Huayna</h2>
+   <p class="lead">Una cancha de grass sintético en medio de nuestras montañas, para el deporte de trabajadores, familias y vecinos de Phara. La inauguramos con nuestros socios y la comunidad, con el tradicional pago a la tierra.</p>
+  </div>
+  <div class="galeria g5 rev">
+   <button data-grande="img/fotos/cancha-aerea-1-grande.webp" data-texto="La cancha vista desde el aire"><img src="img/fotos/cancha-aerea-1-chico.webp" alt="Vista aérea de la cancha grass del sector Huayna rodeada del campamento y las montañas de Phara" loading="lazy"><span>La cancha vista desde el aire</span></button>
+   <button data-grande="img/fotos/cancha-aerea-2-grande.webp" data-texto="En el corazón del campamento"><img src="img/fotos/cancha-aerea-2-chico.webp" alt="Vista aérea inclinada de la cancha grass y los módulos del campamento en la ladera" loading="lazy"><span>En el corazón del campamento</span></button>
+   <button data-grande="img/fotos/cancha-grupo-grande.webp" data-texto="Socios y autoridades en la inauguración"><img src="img/fotos/cancha-grupo-chico.webp" alt="Socios de EMICOH S.A. y autoridades saludando en el centro de la cancha el día de la inauguración" loading="lazy" style="object-position:center 60%"><span>Socios y autoridades en la inauguración</span></button>
+   <button data-grande="img/fotos/cancha-saque-grande.webp" data-texto="El saque inicial"><img src="img/fotos/cancha-saque-chico.webp" alt="Socios con mixturas de colores junto al balón para el saque inicial en la cancha nueva" loading="lazy" style="object-position:center 70%"><span>El saque inicial</span></button>
+   <button data-grande="img/fotos/cancha-challa-grande.webp" data-texto="Ch'alla de la cancha"><img src="img/fotos/cancha-challa-chico.webp" alt="Socios recorren la cancha haciendo la ch'alla durante la inauguración" loading="lazy"><span>Ch'alla de la cancha</span></button>
+  </div>
+  <p style="margin-top:22px"><a href="cancha/" class="btn">Reserva tu turno</a></p>
+ </div>
+</section>
+
 <section style="padding-bottom:40px">
  <div class="wrap bandas">
   <div class="banda cancha rev">
@@ -401,6 +422,12 @@ footer{background:var(--noche);color:#b6c4d0;padding:56px 0 28px;font-size:.9rem
    <p class="lead">Información oficial de la empresa para socios, trabajadores y la comunidad de Phara.</p>
   </div>
   <div class="noticias">
+   <article class="noticia rev">
+    <time datetime="2026-12">Diciembre de 2026</time>
+    <h3>Inauguramos la cancha grass del sector Huayna</h3>
+    <p>Socios, trabajadores, autoridades y vecinos de Phara participaron en la inauguración de la nueva cancha de grass sintético.</p>
+    <a href="#cancha-huayna">Ver las fotos</a>
+   </article>
    <article class="noticia rev">
     <time datetime="2026-11-26">26 de noviembre de 2026</time>
     <h3>Reserva de la cancha grass en línea</h3>
@@ -466,6 +493,6 @@ footer{background:var(--noche);color:#b6c4d0;padding:56px 0 28px;font-size:.9rem
  <p></p>
 </div>
 
-<script src="sitio.js?v=2"></script>
+<script src="sitio.js?v=3"></script>
 </body>
 </html>

@@ -25,7 +25,7 @@ if ('IntersectionObserver' in window) {
 } else rev.forEach(el => el.classList.add('ver'));
 
 // Galería con visor
-const fotos = [...document.querySelectorAll('#galeria button')];
+const fotos = [...document.querySelectorAll('.galeria button')];
 const visor = $('#visor'), vImg = visor.querySelector('img'), vTxt = visor.querySelector('p');
 let actual = 0;
 function mostrar(i) {

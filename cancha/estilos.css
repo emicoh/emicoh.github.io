@@ -10,7 +10,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .brand img{height:44px}
 .brand small{display:block;font-weight:500;font-size:.72rem;color:var(--gris)}
 .usuario{display:flex;align-items:center;gap:8px;font-size:.9rem}
-.hero{background:linear-gradient(160deg,var(--verde2),var(--verde));color:#fff;padding:34px 0 46px}
+.hero{background:linear-gradient(160deg,rgba(15,80,40,.9),rgba(22,115,58,.72)),url(../img/fotos/cancha-aerea-1-chico.webp) center 60%/cover;color:#fff;padding:34px 0 46px}
 .hero h1{font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.2}
 .hero p{opacity:.92;margin-top:6px}
 .precios{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
